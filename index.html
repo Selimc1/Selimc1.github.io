@@ -8,7 +8,7 @@
 <meta name="description" content="Selim Coşkun — STM32 firmware, KiCad PCB design and UAV flight-control engineering.">
 <meta property="og:title" content="Selim Coşkun — Embedded & PCB Engineer">
 <meta property="og:description" content="STM32 firmware, KiCad PCB design and UAV flight-control engineering.">
-<meta property="og:image" content="assets/pcb-iso.png">
+<meta property="og:image" content="https://selimc1.github.io/assets/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ main,footer,.hero{position:relative;z-index:1}
 .fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .fx .orb{position:absolute}
 /* grid/flex children may shrink below their content (wide diagrams scroll inside their frame instead of widening the column) */
-.grid>*,.about>*,.services>*,.repos>*,.thumbs>*,.stats>*,.visual,.frame{min-width:0}
+.split>*,.about>*,.services>*,.fw>*,.rig>*,.stats>*,.st{min-width:0}
 
 /* progress + nav */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--copper),var(--green));z-index:30}
@@ -101,14 +101,6 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--copper2),var(--co
   .scroll-cue,.chipf{display:none}
 }
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:rgba(18,24,21,.7);backdrop-filter:blur(6px);margin-top:-1px}
-.stat{padding:28px 26px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-variant-numeric:tabular-nums;font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.02em}
-.stat span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
-@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-
 /* section heads + ghost words */
 section.s{position:relative;padding:130px 0;overflow:hidden}
 .ghost{position:absolute;left:0;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:clamp(6rem,17vw,15rem);line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(233,237,233,.07);pointer-events:none;user-select:none;z-index:0}
@@ -117,78 +109,9 @@ section.s{position:relative;padding:130px 0;overflow:hidden}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.05;letter-spacing:-.03em;margin:12px 0 14px}
 .shead p{color:var(--muted);margin:0;font-size:1.05rem}
 
-/* services */
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;z-index:1}
-@media (max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.services{grid-template-columns:1fr}}
-.svc{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--r);padding:26px;height:100%;transition:border-color .25s,transform .25s}
-.svc:hover{border-color:var(--line2);transform:translateY(-4px)}
-.svc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line2);margin-bottom:18px}
-.svc .ic svg{width:22px;height:22px;stroke:var(--copper);fill:none;stroke-width:1.6}
-.svc h3{font-family:var(--display);font-size:1.15rem;margin:0 0 10px;letter-spacing:-.01em}
-.svc p{margin:0;color:var(--muted);font-size:.95rem}
-
-/* case studies */
-.case{position:relative;padding:120px 0;overflow:hidden;border-top:1px solid var(--line)}
-.case .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;position:relative;z-index:1}
-.case.flip .grid{grid-template-columns:.85fr 1.15fr}
-.case.flip .visual{order:2}
-@media (max-width:920px){.case .grid,.case.flip .grid{grid-template-columns:1fr;gap:36px}.case.flip .visual{order:0}}
-.idx{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.08em}
-.idx b{color:var(--copper);font-weight:500}
-.case h3{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.08;letter-spacing:-.025em;margin:12px 0 14px}
-.case p.desc{color:var(--muted);margin:0 0 20px;font-size:1.02rem}
-.case ul{list-style:none;padding:0;margin:0 0 22px}
-.case li{position:relative;padding-left:22px;margin:9px 0;font-size:.97rem}
-.case li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;border:2px solid var(--copper);background:var(--bg)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:#c9d3cc}
 .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:18px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(95,212,160,.15)}
 .status.wip i{background:var(--copper);box-shadow:0 0 0 4px rgba(227,154,79,.15)}
-.visual{position:relative}
-.frame{position:relative;border-radius:20px;border:1px solid var(--line2);background:radial-gradient(120% 120% at 30% 0%,#17211c,#0d1210 70%);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.frame .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.frame .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
-.frame .bar span{margin-left:8px}
-.frame .body{padding:22px}
-.collage{position:relative}
-.collage .c1 img{width:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
-.collage .c3{position:absolute;left:0;top:4%;z-index:2}
-.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
-.thumbs .frame{border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.thumbs .frame img{width:100%;padding:10px 12px 14px}
-.tagbox{font-family:var(--mono);font-size:11.5px;background:rgba(17,24,20,.85);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;color:var(--muted);line-height:1.5}
-.tagbox b{color:var(--ink);font-weight:500}
-
-/* diagrams */
-.dg{width:100%;height:auto;display:block}
-.dg .n{fill:#101714;stroke:var(--line2);stroke-width:1.2}
-.dg .core{fill:#1a2a21;stroke:#3a7d5a;stroke-width:1.4}
-.dg .dash{fill:none;stroke:var(--dim);stroke-width:1.2;stroke-dasharray:5 5}
-.dg .w{fill:none;stroke:var(--copper);stroke-width:1.6;stroke-linejoin:round}
-.dg .w2{fill:none;stroke:var(--green);stroke-width:1.4;stroke-dasharray:6 5}
-.dg .v{fill:var(--copper)}
-.dg text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
-.dg text.h{font-size:12.5px;fill:var(--ink);font-weight:500}
-.dg text.k{font-size:10.5px;fill:var(--copper)}
-.dg .flow{stroke-dasharray:6 8;animation:flow 1.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-28}}
-@media (max-width:600px){.frame .body{overflow-x:auto;padding:16px}.dg{min-width:540px}}
-
-/* marquee */
-.marquee{position:relative;z-index:1;display:grid;gap:16px;margin-top:10px}
-.mq{display:flex;gap:14px;white-space:nowrap;width:max-content}
-.mq span{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,2rem);font-weight:600;padding:12px 24px;border-radius:999px;border:1px solid var(--line2);background:rgba(18,24,21,.7);color:#cfd8d2}
-.mq span.hot{background:var(--mask);border-color:#2f6b4c;color:var(--green)}
-.mq span.cu{border-color:rgba(227,154,79,.45);color:var(--copper2)}
-
-/* repos */
-.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;z-index:1}
-@media (max-width:900px){.repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.repos{grid-template-columns:minmax(0,1fr)}}
-.repos>div{display:flex}
-.repos>div>.repo{flex:1}
 .repo{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .25s,transform .25s}
 .repo:hover{border-color:var(--copper);transform:translateY(-4px)}
 .repo .th{background:radial-gradient(120% 140% at 20% 0%,#16211b,#0c110f 70%);border-bottom:1px solid var(--line);padding:10px}
@@ -203,28 +126,6 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.2vw,3.2rem)
 .th .d{fill:none;stroke:var(--dim);stroke-width:1.2;stroke-dasharray:4 4}
 .th .chipr{fill:#141c18;stroke:var(--line2);stroke-width:1.2}
 .th .dot{fill:var(--copper)}
-
-/* process */
-.process{position:relative;z-index:1;display:grid;grid-template-columns:90px 1fr;gap:0 10px}
-.pline{position:relative}
-.pline svg{position:absolute;left:44px;top:0;height:100%;width:4px;overflow:visible}
-.steps{display:grid;gap:56px;padding:6px 0}
-.step{position:relative}
-.step::before{content:"";position:absolute;left:-60px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--copper)}
-.step .n{font-family:var(--mono);font-size:12px;color:var(--copper)}
-.step h3{font-family:var(--display);font-size:1.35rem;margin:4px 0 6px;letter-spacing:-.01em}
-.step p{margin:0;color:var(--muted);max-width:40em}
-
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;position:relative;z-index:1;align-items:start}
-@media (max-width:860px){.about{grid-template-columns:1fr}}
-.about p{color:var(--muted);font-size:1.05rem;margin:0 0 16px}
-.tl{border-left:1px solid var(--line2);padding-left:24px;display:grid;gap:26px}
-.tl div{position:relative}
-.tl div::before{content:"";position:absolute;left:-29px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--copper)}
-.tl b{display:block;font-family:var(--display);font-size:1.08rem}
-.tl span{color:var(--muted);font-size:.94rem}
-.tl small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-bottom:2px}
 
 /* contact band */
 .cta-band{position:relative;overflow:hidden;min-height:86vh;display:flex;align-items:center;border-top:1px solid var(--line)}
@@ -245,13 +146,325 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 
+/* ================= SCROLL SCENES =================
+   Without .js (no script, reduced motion, very short screens) every scene is a normal stacked section. */
+.scene{position:relative;border-top:1px solid var(--line)}
+.pin{position:relative;overflow:hidden;padding:90px 0}
+.pin .wrap{width:100%}
+.steps2{display:grid;gap:34px}
+.st h3{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,2.9vw,2.5rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px}
+.st p{margin:0;color:#b9c5bd;font-size:1.06rem}
+.st p+p{margin-top:10px}
+.stitle{font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--copper2);margin:0 0 16px;line-height:1.35}
+.ticks{display:none}
+.js .pin{position:sticky;top:0;height:100vh;height:100svh;padding:0}
+.js .steps2{display:block;position:relative}
+.js .st{position:absolute;inset:0 0 auto 0;opacity:0}
+.js .st:first-child{opacity:1}
+.js .ticks{display:flex;gap:6px;margin-top:26px}
+.ticks i{height:3px;width:30px;border-radius:2px;background:var(--line2);overflow:hidden;position:relative}
+.ticks i::after{content:"";position:absolute;inset:0;background:var(--copper);transform:scaleX(var(--f,0));transform-origin:0 50%}
+
+/* hero and board tour: one 3D stage */
+.backdrop{opacity:.075!important}
+.tour{border-top:0}
+.mark-work{position:absolute;top:0}.js .mark-work{top:118vh}
+.stage{position:relative;height:min(70vw,600px)}
+.js .stage{position:absolute;inset:0;height:auto}
+.tour .pin{background:radial-gradient(58% 62% at 70% 50%,#1b2f26 0,rgba(17,24,20,0) 72%),radial-gradient(40% 40% at 92% 22%,rgba(150,84,34,.3),transparent 70%)}
+.stage canvas,.air canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.on3d .stage canvas,.on3dair .air canvas{opacity:1}
+.poster img,img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
+.js .stage .poster img{left:38%;width:62%;opacity:0}
+.no3d .stage .poster img{opacity:1}
+.hcopy{position:relative;z-index:3;padding-bottom:60px}
+.hcopy .inner{max-width:600px}.hcopy .lead{max-width:29em}
+.js .hcopy{position:absolute;inset:0;display:flex;align-items:center;padding:0}
+.js .tour .pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,24,20,.93) 0,rgba(17,24,20,.82) 30%,rgba(17,24,20,0) 54%);opacity:var(--shade,0)}
+.hcopy .scroll-cue{text-transform:none;letter-spacing:.02em;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.js .side{position:absolute;inset:0;z-index:2;display:flex;align-items:center;pointer-events:none}
+.js .side .col{width:min(37%,420px);pointer-events:auto}
+.js .side .steps2{height:290px}
+.lay{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.lay li{display:flex;align-items:center;gap:12px;font-size:1rem}
+.lay i{width:26px;height:16px;border-radius:3px;flex:none}
+
+/* split scenes: words on one side, a changing picture on the other */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,72px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.split.rev .words{order:2}
+.js .split{height:100%;padding-top:64px}
+.js .split .steps2{height:270px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* firmware map */
+.fw{display:grid;grid-template-columns:minmax(0,1fr) 168px minmax(0,1fr);gap:14px 44px;align-items:center}
+.fw .mc{grid-column:2;grid-row:1/5;background:#1a2a21;border:1.5px solid #3a7d5a;border-radius:14px;padding:34px 10px;text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fw .mc b{font-family:var(--display);font-size:1.06rem}.fw .mc span{color:var(--muted);font-size:.88rem}
+.mod{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:13px 16px;transition:opacity .45s,transform .45s,border-color .45s,background .45s}
+.mod b{display:block;font-size:1rem}.mod span{color:var(--muted);font-size:.88rem;line-height:1.4;display:block}
+.mod::after{content:"";position:absolute;top:50%;left:100%;width:44px;height:2px;background:var(--copper);transform-origin:100% 50%;transition:transform .5s}
+.mod.r::after{left:auto;right:100%;transform-origin:0 50%}
+.js .mod:not(.on){opacity:.22}.js .mod.l:not(.on){transform:translateX(-16px)}.js .mod.r:not(.on){transform:translateX(16px)}
+.js .mod:not(.on)::after{transform:scaleX(0)}
+.mod.now{border-color:var(--copper);background:var(--surface2)}
+.mod.wide{grid-column:1/-1;text-align:center;border-style:dashed;margin-top:6px}.mod.wide::after{display:none}
+
+/* flight */
+.fly .pin{background:radial-gradient(90% 34% at 62% 46%,rgba(214,116,46,.34),transparent 70%),linear-gradient(#070d0b 0,#0c1814 40%,#13251d 62%,#0b1511)}
+.air{position:relative;height:min(60vw,480px);margin-bottom:30px}.air .poster{object-fit:cover}
+.js .air{position:absolute;inset:0;height:auto;margin:0}.js .air .poster{opacity:0}.no3d .air .poster{opacity:.8}
+.js .fly .pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,11,.95) 0,rgba(7,13,11,.86) 28%,rgba(7,13,11,0) 50%)}
+.js .fly .words{position:absolute;inset:0;z-index:2;pointer-events:none}
+.js .fly .words .wrap{padding-top:clamp(96px,14vh,150px)}
+.js .fly .col{max-width:430px}
+.js .fly .steps2{height:200px}
+.fly .status{margin-top:26px}
+.js .fly .status{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:9px 18px;border-radius:14px;background:rgba(14,20,17,.94);border:1px solid var(--line2);font-family:var(--sans);font-size:.88rem;line-height:1.4}
+.status i{flex:none}
+
+/* LLRP */
+.talk{background:linear-gradient(180deg,#17211c,#0f1512);border:1px solid var(--line2);border-radius:18px;padding:22px clamp(16px,2.4vw,30px) 24px}
+.ends{display:flex;justify-content:space-between;gap:16px;font-weight:600;padding-bottom:12px;line-height:1.35}
+.ends span:last-child{text-align:right}
+.talk ol{list-style:none;margin:0;border-inline:3px solid var(--line2);padding:4px 0}
+.talk li{position:relative;padding:7px 16px 10px;text-align:center;font-size:.98rem;line-height:1.3;margin-bottom:3px;--a:1}
+.talk li>span{opacity:calc(.12 + var(--a)*.88)}
+.talk li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--copper);transform:scaleX(var(--a));transform-origin:0 50%}
+.talk li::before{content:"";position:absolute;bottom:-4px;left:calc(var(--a)*(100% - 10px));width:10px;height:10px;border-radius:50%;background:var(--copper2);opacity:min(1,calc(var(--a)*20))}
+.talk li.in::after{background:var(--green);transform-origin:100% 50%}
+.talk li.in::before{left:calc((1 - var(--a))*(100% - 10px));background:var(--green)}
+.talk small{display:block;color:var(--muted);font-size:.86rem}
+
+/* PI loop */
+.rig{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px}
+.rig>*{background:linear-gradient(180deg,#17211c,#0f1512);border:1px solid var(--line2);border-radius:16px}
+.rig figure{grid-column:1/-1;margin:0;padding:16px}
+#chart{display:block;width:100%;height:clamp(180px,38vh,330px)}
+#chart text{font:500 13px var(--sans);fill:var(--muted)}
+.rig pre{margin:0;padding:16px 18px;font:500 13.5px/1.75 var(--mono);color:var(--green);overflow:hidden;min-height:128px;white-space:pre}
+.rig .mot{display:grid;place-items:center;padding:10px}
+.fine{color:var(--dim);font-size:.88rem;margin:18px 0 0}
+
+/* open source strip */
+.strip{display:flex;gap:20px;overflow-x:auto;padding:4px 24px 20px}
+.js .strip{overflow:visible;width:max-content;padding:0 max(24px,calc((100vw - var(--maxw))/2 + 24px))}
+.js .code .pin{display:flex;flex-direction:column;justify-content:center;padding-top:56px}
+.strip>a{flex:none;width:min(78vw,350px)}
+.strip>a.big{width:min(86vw,680px)}
+.big .shot{display:block;width:100%;height:clamp(150px,34vh,300px);object-fit:cover;object-position:top}
+.repo .th{height:clamp(120px,26vh,190px);display:grid;place-items:center}.repo .th svg{height:100%}
+.big .tx{padding:18px 22px 22px}.big h3{font-size:1.4rem}.big p{font-size:1rem}
+.code .shead{margin-bottom:28px}
+.repo .mcu{font-family:var(--sans);font-weight:600;font-size:.86rem}
+
+@media(max-width:900px){
+  .js .tour .pin::after{background:linear-gradient(rgba(17,24,20,0) 42%,rgba(17,24,20,.93) 60%,var(--bg) 72%)}
+  .js .hcopy{align-items:flex-start;padding-top:104px}.js .hcopy .lead{font-size:1rem;margin-bottom:22px}.js .hcopy h1{margin:12px 0 14px;font-size:clamp(2.1rem,10vw,3.4rem)}
+  .js .stage .poster img{left:0;width:100%;top:26%;height:70%}
+  .tour .pin{background:radial-gradient(90% 46% at 50% 62%,#1b2f26 0,rgba(17,24,20,0) 75%)}
+  .js .side{align-items:flex-end;padding-bottom:22px}
+  .js .side .col{width:100%}
+  .js .side .steps2{height:232px}
+  .st h3{font-size:1.5rem;margin-bottom:8px}.st p{font-size:1rem;line-height:1.5}
+  .stitle{margin-bottom:8px;font-size:.95rem}
+  .lay{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.lay li{font-size:.9rem}
+  .split,.split.rev{grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}
+  .split.rev .words{order:0}
+  .js .split{padding-top:80px}
+  .js .split .steps2{height:176px}
+  .js .ticks{margin-top:10px}
+  .links{margin-top:0}.words .links{margin-top:14px}
+  .fw{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fw .mc{grid-column:1/-1;grid-row:auto;padding:10px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .fw .mc b{font-size:1rem}
+  .mod{padding:8px 11px}.mod b{font-size:.92rem}.mod span{font-size:.8rem;line-height:1.3}.mod::after{display:none}
+  .mod.wide{margin-top:0}
+  .js .fly .steps2{height:190px}.js .fly .pin::after{background:linear-gradient(rgba(7,13,11,.85),rgba(7,13,11,0) 48%)}
+  .talk{padding:12px 14px 14px}.talk li{font-size:.9rem;padding:4px 12px 7px}.talk small{font-size:.78rem}.ends{font-size:.88rem;padding-bottom:6px}
+  .rig{position:relative;grid-template-columns:minmax(0,1fr);gap:10px}.rig figure{padding:10px}.rig pre{font-size:clamp(9.5px,2.9vw,12.5px);padding:10px 12px;min-height:90px}
+  .rig .mot{position:absolute;right:0;top:-82px;border:0;background:none;padding:0}.rig .mot svg{width:66px}
+  #chart{height:clamp(140px,24vh,230px)}
+  .fine{font-size:.8rem;margin-top:10px;line-height:1.45}
+  .code .shead{padding-right:0}
+}
+@media(max-width:900px) and (min-height:900px){.js .split{align-content:center;padding-top:64px}.js .split .steps2{height:150px}}
+@media(max-width:900px) and (max-height:720px){
+  .fine,.js .fly .status{display:none}
+  .js .split{gap:8px;padding-top:70px}.js .split .steps2{height:134px}.js .side .steps2{height:206px}
+  .stitle{margin-bottom:4px;font-size:.88rem}.st h3{font-size:1.24rem;margin-bottom:5px}.st p{font-size:.92rem;line-height:1.42}
+  .words .links{margin-top:8px}.words .btn{padding:7px 16px;font-size:14px}
+  .fw{gap:6px}.fw .mc{padding:7px}.fw .mc span:last-child{display:none}.mod{padding:7px 10px}.mod span{font-size:.74rem;line-height:1.25}
+  .talk{padding:8px 12px 10px}.ends br{display:none}.talk li{padding:2px 12px 5px;margin-bottom:1px;font-size:.86rem}.talk small{display:none}
+  .rig .mot{top:-62px}.rig .mot svg{width:52px}
+}
+
+/* signals running along the firmware links, soft glow on the instruments */
+.mod.on::before{content:"";position:absolute;top:calc(50% - 3px);width:8px;height:8px;border-radius:50%;background:#ffd9ad;box-shadow:0 0 12px 3px rgba(243,184,120,.65);animation:pulseL 2.2s linear infinite}
+.mod.l.on::before{left:100%}.mod.r.on::before{right:100%;animation-name:pulseR}.mod.wide::before{display:none}
+@keyframes pulseL{from{transform:translateX(-2px)}to{transform:translateX(38px)}}@keyframes pulseR{from{transform:translateX(2px)}to{transform:translateX(-38px)}}
+.fw .mc{box-shadow:0 0 0 1px rgba(95,212,160,.15),0 0 70px rgba(95,212,160,.16);background:radial-gradient(circle at 50% 40%,#234234,#142019)}
+.mod.now{box-shadow:0 0 34px rgba(227,154,79,.16)}
+.talk,.rig>*{box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+.talk li::before{box-shadow:0 0 14px 3px rgba(243,184,120,.5)}.talk li.in::before{box-shadow:0 0 14px 3px rgba(95,212,160,.5)}
+@media(max-width:900px){.mod.on::before{display:none}.rig .mot{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.mod.on::before{animation:none}}
+
+@media(min-width:901px){
+  .split{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}.split.rev{grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr)}
+  .scene .wrap.split{max-width:1288px}
+  .fw{grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:20px 60px}.mod::after{width:60px}
+  .mod{padding:22px 24px;border-radius:16px;background:linear-gradient(160deg,#1f2b25,#161f1a)}.mod b{font-family:var(--display);font-size:1.18rem;margin-bottom:3px}.mod span{font-size:.98rem}
+  .fw .mc b{font-size:1.4rem}.fw .mc span{font-size:1rem}.fw .mc{border-radius:20px}
+  .talk{padding:30px 40px 34px;border-radius:24px}.talk li{padding:10px 20px 14px;font-size:1.08rem}.talk small{font-size:.94rem}.ends{font-size:1.06rem}
+  #chart{height:clamp(220px,44vh,430px)}.rig pre{font-size:15px}
+  @keyframes pulseL{from{transform:translateX(-2px)}to{transform:translateX(54px)}}@keyframes pulseR{from{transform:translateX(2px)}to{transform:translateX(-54px)}}
+}
+@media(min-width:901px) and (max-height:760px){.mod{padding:13px 18px}.fw{gap:12px 60px}.talk{padding:18px 32px 22px}.talk li{padding:6px 18px 9px;font-size:1rem}#chart{height:34vh}}
+.js .fly .status{z-index:3}
+@media(min-width:901px) and (max-width:1500px){.hcopy .lead{max-width:26.5em;font-size:1.08rem}}
+@media(min-width:901px) and (max-height:800px){.hcopy .scroll-cue{display:none}}
+
+/* ================= numbers ================= */
+.nums{position:relative;z-index:1;padding:clamp(90px,14vh,170px) 0 clamp(70px,10vh,120px)}
+.nums .wrap{display:grid;grid-template-columns:1.35fr .7fr .7fr 1.35fr;gap:clamp(24px,3vw,52px);align-items:end;max-width:1240px}
+.num b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(4.4rem,10.5vw,10.5rem);line-height:.86;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num b i{font-style:normal;background:linear-gradient(170deg,#f7fff9 25%,#7fcfa8 68%,#1f5a41);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.num:nth-child(even) b i{background-image:linear-gradient(170deg,#fff3e2 20%,#eda55b 64%,#7a431a)}
+.num small{font-size:.2em;letter-spacing:0;color:var(--muted);margin-left:.1em}
+.num span{display:block;margin-top:20px;color:#b9c5bd;font-size:1.02rem;line-height:1.45;max-width:20em}
+@media(max-width:900px){.nums .wrap{grid-template-columns:1fr 1fr;gap:44px 20px}.num b{font-size:25vw}.num:first-child,.num:last-child{grid-column:1/-1}.num:first-child b,.num:last-child b{font-size:39vw}.num span{margin-top:12px;font-size:.98rem}}
+
+/* ================= services ================= */
+.svcs .wrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(30px,4.4vw,76px);align-items:center;max-width:1288px}
+.js .svcs .wrap{height:100%;padding-top:64px}
+.sl h2{font-size:clamp(1.25rem,1.7vw,1.6rem);color:var(--copper2);letter-spacing:-.01em;line-height:1.25;margin:0 0 clamp(20px,4vh,44px);font-weight:600}
+.sl ol{list-style:none;margin:0;padding:0}
+.sl li{padding:clamp(10px,1.7vh,18px) 0;position:relative}
+.sl h3{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,2.72vw,2.75rem);line-height:1.04;letter-spacing:-.035em;margin:0;transition:color .5s,opacity .5s}
+.sl li>div{display:grid;grid-template-rows:1fr}
+.sl p{margin:14px 0 6px;color:#b9c5bd;font-size:1.06rem;max-width:29em}
+.js .sl li:not(.on) h3{opacity:.2}
+.js .sl li>div{grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),opacity .45s;opacity:0}.js .sl li>div p{overflow:hidden;min-height:0;margin-block:0}
+.js .sl li.on>div{grid-template-rows:1fr;opacity:1}.js .sl li.on>div p{padding:12px 0 4px}
+.show{position:relative;height:clamp(420px,72vh,760px);border-radius:32px;overflow:hidden;background:#0a100d;box-shadow:0 60px 140px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07),0 0 120px rgba(60,190,130,.09)}
+.vis{position:absolute;inset:0;overflow:hidden}
+.v1{background:radial-gradient(circle at 40% 45%,#0f2a1f,#060b09)}
+.v1 .bd{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1500/1116;transform:translate(-50%,-50%) scale(var(--z,1.2));}
+.v1 .tr{position:absolute;inset:0;background:linear-gradient(120deg,#ffb765,#f08b36 45%,#5fe0a6);-webkit-mask:url(assets/traces-s.webp) 0 0/100% 100%;mask:url(assets/traces-s.webp) 0 0/100% 100%}
+.v1 img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 calc(100% - var(--w,100%)) 0 0)}
+.v1 .beam{position:absolute;top:-10%;bottom:-10%;left:var(--w,100%);width:3px;background:#fff3df;box-shadow:0 0 24px 6px #ffb765,0 0 90px 26px rgba(240,139,54,.6);opacity:var(--bo,0)}
+.v2{background:radial-gradient(120% 90% at 20% 0,#14241c,#080d0b 70%);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,46px)}
+.v2 pre{margin:0;font:500 clamp(10.5px,1.03vw,16.5px)/1.8 var(--mono);color:#dfe9e2;white-space:pre;overflow:hidden}
+.v2 .k{color:#f3a24f}.v2 .n{color:#7fe0b4}.v2 .f{color:#ffd9a3}.v2 .c{color:#6d7f75}.v2 .hl{background:rgba(243,162,79,.16);box-shadow:0 0 0 5px rgba(243,162,79,.16);border-radius:3px}
+.v2 .cur{display:inline-block;width:.6em;height:1.15em;background:#f3b878;vertical-align:-.2em}
+.bits{display:grid;grid-template-columns:repeat(16,1fr);gap:clamp(3px,.45vw,7px)}
+.bits i{font:600 clamp(10px,1.1vw,16px)/2.1 var(--mono);font-style:normal;text-align:center;border-radius:7px;background:#121b16;color:#52655b;transition:background .2s,color .2s}
+.bits i.on{background:#f3a24f;color:#1a0f05;box-shadow:0 0 22px rgba(243,162,79,.4)}
+#pwm{display:block;width:100%;height:clamp(46px,9vh,84px);margin-top:18px;overflow:visible}
+.v3{background:#0b2a22}.v3 svg{width:100%;height:100%;display:block;overflow:visible}
+.v3 text{font:600 19px var(--display);fill:#f4fff9;text-anchor:middle;stroke:none}.v3 .big{font-size:30px;font-variant-numeric:tabular-nums}.v3 .tape text{font-size:17px;opacity:.85}
+.v4{background:radial-gradient(90% 90% at 70% 20%,#12241c,#070c0a);display:flex;flex-direction:column;padding:clamp(18px,2.6vw,38px)}
+.bar4{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:1.02rem}.bar4 b{font-family:var(--display);font-size:1.3rem}.bar4 span{color:var(--muted)}
+#osc{flex:1;min-height:0;width:100%;margin:18px 0}
+#modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#modes li{padding:12px 10px;border-radius:12px;background:#111a15;text-align:center;color:#74877c;font-weight:600;font-size:clamp(.8rem,1vw,1rem);line-height:1.2;display:grid;place-items:center;transition:background .3s,color .3s}
+#modes li.on{background:var(--c,#5fd4a0);color:#08110d}
+.js .vis{clip-path:inset(calc((1 - var(--in,1))*100%) 0 0 0)}
+html:not(.js) .show{height:auto;display:grid;gap:18px;overflow:visible;background:none;box-shadow:none}html:not(.js) .vis{position:relative;height:420px;border-radius:24px}
+@media(max-width:900px){
+  .svcs .wrap{grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+  .js .svcs .wrap{padding-top:82px;grid-template-rows:auto minmax(0,1fr);padding-bottom:20px}
+  .sl{order:0}.sl h2{margin-bottom:10px;font-size:1.05rem}
+  .js .sl ol{position:relative;height:200px}.js .sl li{position:absolute;inset:0 0 auto 0;padding:0;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}.js .sl li.on{opacity:1;transform:none}.js .sl li>div{grid-template-rows:1fr;opacity:1;transition:none}.js .sl li>div p{padding:8px 0 0;font-size:1rem;line-height:1.5}
+  .sl h3{font-size:2rem}
+  .js .show{height:100%;min-height:0;border-radius:22px}
+  .v1 .bd{width:auto;height:112%}
+  .v2 pre{font-size:min(2.75vw,14px);line-height:1.62;white-space:pre-wrap}.v2{padding:16px}.bits i:nth-child(-n+4){display:none}.bits{grid-template-columns:repeat(12,1fr)}
+  #modes{grid-template-columns:1fr 1fr;gap:7px}#modes li{padding:9px 6px}.bar4 b{font-size:1.1rem}.bar4 span{font-size:.9rem}
+}
+@media(max-width:900px) and (max-height:720px){.js .sl ol{height:172px}.sl h3{font-size:1.6rem}.js .sl li>div p{font-size:.93rem;line-height:1.42}.js .svcs .wrap{padding-top:72px;gap:10px}}
+
+/* ================= skills chip ================= */
+.chipsc .pin{background:radial-gradient(46% 52% at 50% 54%,rgba(40,120,84,.28),transparent 72%)}
+.js .chipsc .wrap{height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:64px;max-width:1240px;perspective:1700px}
+.chipsc h2{text-align:center;margin:0 0 clamp(20px,4vh,44px)}
+.ic{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,31vw,430px) minmax(0,1fr);align-items:stretch;transform-style:preserve-3d}
+.ic .body{position:relative;border-radius:22px;background:linear-gradient(150deg,#262b29,#101413 46%,#0a0d0c);box-shadow:0 60px 120px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px;overflow:hidden}
+.ic .body>i{position:absolute;left:22px;top:22px;width:20px;height:20px;border-radius:50%;background:#070a09;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,255,255,.12)}
+.ic .body b{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,2.7vw,2.5rem);letter-spacing:-.03em;color:#d9e2dc;position:relative}
+.ic .body p{margin:10px 0 0;color:var(--gc,#f3b878);font-weight:600;font-size:1.12rem;position:relative;transition:color .4s;min-height:1.6em}
+.ic .body svg{position:absolute;inset:0;margin:auto;width:130%;left:-15%;color:var(--gc,#f3b878);opacity:.13;transition:color .4s}
+.pins{list-style:none;margin:0;padding:12px 0;display:grid;gap:clamp(4px,.9vh,10px)}
+.pins li{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:600;font-size:clamp(.98rem,1.28vw,1.22rem);height:clamp(28px,4.4vh,44px);color:#e9ede9}
+.pins.l li{justify-content:flex-end;text-align:right}.pins.r li{flex-direction:row-reverse;justify-content:flex-end}
+.pins li::after{content:"";flex:none;width:clamp(30px,5vw,76px);height:clamp(9px,1.4vh,14px);background:linear-gradient(#f2f5f3,#a9b2ad 45%,#5e6762);border-radius:4px 0 0 4px;box-shadow:0 6px 12px rgba(0,0,0,.4);transition:background .3s,box-shadow .3s}.pins.r li::after{border-radius:0 4px 4px 0}
+.pins li span{transition:opacity .35s,color .35s}
+.js .pins li:not(.on) span{opacity:.18}.js .pins li:not(.on)::after{background:linear-gradient(#5a625e,#3a413d)}
+.pins li.now::after{background:var(--c);box-shadow:0 0 26px var(--c)}.pins li.now span{color:var(--c)}
+@media(max-width:900px){.ic{grid-template-columns:minmax(0,1fr) 86px minmax(0,1fr)}.ic .body{border-radius:14px;padding:10px 4px}.ic .body b{writing-mode:vertical-rl;font-size:1.7rem}.ic .body p{display:none}.ic .body svg{display:none}.ic .body>i{left:12px;top:12px;width:13px;height:13px}.pins li{gap:8px;font-size:.92rem;line-height:1.1}.pins li::after{width:16px}.chipsc h2{font-size:1.9rem}}
+
+/* ================= process route ================= */
+.js .procs .wrap{height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:64px;max-width:1288px}
+.procs h2{margin:0;max-width:13em}
+.route{position:relative;margin-top:-10px}
+.route svg{display:block;width:100%;overflow:visible}
+.route path{fill:none;stroke-linejoin:round;stroke-linecap:round}.bed{stroke:#1d2c24;stroke-width:13}
+#sig{stroke:#f0a052;stroke-width:5;stroke-dasharray:1000;stroke-dashoffset:0}
+.spark{position:absolute;left:0;top:0;width:0;height:0;display:none}.js .spark{display:block}
+.spark::after{content:"";position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(#fff,#ffcf94 40%,rgba(240,139,54,0) 72%);box-shadow:0 0 50px 22px rgba(240,139,54,.45)}
+#rs{list-style:none;margin:0;padding:0}
+#rs li{position:absolute;left:var(--x);top:calc(var(--y)/520*100%);width:19%}
+#rs li::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:#0c1210;border:6px solid #33473c;transition:border-color .3s,box-shadow .3s}
+#rs li.on::before{border-color:#f3a24f;box-shadow:0 0 44px rgba(243,162,79,.6)}
+#rs h3{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,2.1vw,2.05rem);letter-spacing:-.03em;margin:0 0 8px}
+#rs p{margin:0;color:#b9c5bd;font-size:1.02rem;line-height:1.5}
+#rs li>*{position:relative}
+#rs li:not(.dn){transform:translateY(-100%);padding-bottom:36px}#rs li:not(.dn)::before{top:auto;bottom:-17px}
+#rs li.dn{padding-top:36px}
+.js #rs li>*{opacity:.16;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);transform:translateY(12px)}.js #rs li.on>*{opacity:1;transform:none}
+@media(min-width:901px){.route{margin-top:clamp(20px,9vh,110px)}}
+@media(max-width:900px){.route{margin-top:26px;padding-left:50px}.route svg,.js .spark{display:none}.route::before,.route::after{content:"";position:absolute;left:8px;top:6px;bottom:0;width:7px;border-radius:4px;background:#1d2c24}.route::after{background:linear-gradient(#f0a052,#ffcf94);transform:scaleY(var(--p,1));transform-origin:50% 0;box-shadow:0 0 26px rgba(240,139,54,.4)}
+  #rs{display:grid;gap:clamp(18px,3.4vh,34px)}#rs li,#rs li:not(.dn),#rs li.dn{position:relative;left:0;top:0;width:auto;transform:none;padding:0}#rs li::before,#rs li:not(.dn)::before{left:-51px;top:2px;bottom:auto;width:26px;height:26px;border-width:5px;z-index:2}#rs h3{font-size:1.45rem;margin-bottom:4px}#rs p{font-size:.98rem}}
+
+/* ================= about ================= */
+.abt{position:relative;z-index:1;padding:clamp(110px,18vh,210px) 0 clamp(90px,14vh,150px)}
+.say{font-family:var(--display);font-weight:600;font-size:clamp(1.75rem,3.9vw,3.7rem);line-height:1.16;letter-spacing:-.035em;margin:0;text-wrap:pretty}
+.say span{opacity:var(--o,1)}
+.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);margin-top:clamp(50px,10vh,110px);align-items:start}
+.me>p{margin:0;font-size:1.16rem;color:#c5d0c9;line-height:1.6}
+.me ul{list-style:none;margin:0;padding:0}.me li{padding:22px 0;border-top:1px solid var(--line2)}.me li:first-child{padding-top:0;border:0}
+.me b{display:block;font-family:var(--display);font-size:clamp(1.15rem,1.7vw,1.5rem);letter-spacing:-.02em;line-height:1.25}.me span{color:var(--muted);display:block;margin-top:4px}
+@media(max-width:900px){.me{grid-template-columns:minmax(0,1fr)}}
+
+/* open source: cards turn as they pass */
+.js .code .pin{perspective:1500px}
+.js .strip{transform-style:preserve-3d}
+.strip>a{border-radius:24px;background:linear-gradient(170deg,#1c2822,#121a16);border-color:rgba(255,255,255,.08);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.js .strip>a{transform:rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:border-color .25s}
+.strip .repo .th,.strip .th{background:radial-gradient(110% 130% at 25% 0,#1d3a2c,#0a110e 72%)}
+.th .w{stroke-width:3}.th .g{stroke-width:3}
+@media(min-width:901px){.strip>a{width:400px}.strip>a.big{width:800px}.strip .th{height:clamp(160px,29vh,250px)}.big .shot{height:clamp(190px,38vh,380px)}.repo h3{font-size:1.4rem}.repo p{font-size:1rem}.big h3{font-size:1.9rem}.repo .tx{padding:22px 26px 28px}.strip{gap:30px}.code h2{font-size:clamp(2.4rem,4.6vw,4rem)}}
+
+/* RFID line */
+.belt{border-radius:32px;background:radial-gradient(70% 60% at 78% 30%,#163226,transparent 72%),linear-gradient(180deg,#0f1814,#0a100d);box-shadow:0 60px 140px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07);overflow:hidden;padding:clamp(8px,1.6vw,26px)}
+.belt svg{display:block;width:100%;max-height:74vh}
+.belt text{font-family:var(--display);fill:#eef4f0}.belt .t1{font-size:21px;font-weight:700;text-anchor:middle}.belt .t2{font-size:16px;text-anchor:middle;fill:#9db0a5}.belt .msg{font:600 20px var(--mono);text-anchor:middle}
+.log text{font:500 19px var(--mono)}.tag{transition:fill .15s}
+@media(max-width:900px){.belt{border-radius:22px;padding:6px}.belt .msg{font-size:23px}.belt .t1{font-size:25px}.belt .t2{font-size:19px}.log text{font-size:22px}.js .split.rev{align-content:start}}
+@media(max-width:900px){.js .split.rev{gap:26px}.belt svg{max-height:none}}
+@media(max-width:600px){.belt .msg{font-size:32px}.belt .t1{font-size:26px}.belt .t2{font-size:22px}.log text{font-size:32px}.log tspan+tspan{display:none}}
+@media(max-width:900px) and (max-height:720px){.v2 pre{font-size:9.6px;line-height:1.5}.v2{padding:12px}#pwm{height:34px;margin-top:10px}.bits i{line-height:1.7}
+  .procs h2{font-size:1.45rem}.route{margin-top:16px}#rs{gap:11px}#rs h3{font-size:1.15rem;margin-bottom:1px}#rs p{font-size:.86rem;line-height:1.38}#rs li::before,#rs li:not(.dn)::before{top:0}
+  .chipsc h2{font-size:1.5rem;margin-bottom:10px}.pins{padding:6px 0}.pins li{height:26px;font-size:.84rem}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .scroll-cue i,.dg .flow{animation:none}
+  .scroll-cue i{animation:none}
   [data-speed],[data-x]{transform:none!important}
 }
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(max-height: 460px)').matches)document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
@@ -275,335 +488,212 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </header>
 
-<!-- ================= HERO ================= -->
-<section class="hero" aria-label="Introduction">
-  <div class="layer h-traces backdrop" data-speed="0.15" style="position:absolute;opacity:.45" aria-hidden="true"></div>
-  <div class="layer h-glow" data-speed="0.3" aria-hidden="true"></div>
-  <div class="layer h-board" data-speed="0.42">
-    <img src="assets/pcb-iso.png" alt="3D render of the AFSUAM Master H7 four-layer STM32H743 controller board" width="1600" height="1000" fetchpriority="high">
-  </div>
-  <!-- floating component glyphs at different depths -->
-  <svg class="chipf" data-speed="0.75" style="left:46%;top:16%;width:64px" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="4" fill="#141c18" stroke="#3a7d5a"/><g stroke="#e39a4f" stroke-width="2"><path d="M20 14V6M28 14V6M36 14V6M44 14V6M20 58v-8M28 58v-8M36 58v-8M44 58v-8M14 20H6M14 28H6M14 36H6M14 44H6M58 20h-8M58 28h-8M58 36h-8M58 44h-8"/></g><circle cx="22" cy="22" r="2.5" fill="#5fd4a0"/></svg>
-  <svg class="chipf" data-speed="0.95" style="left:38%;bottom:20%;width:44px" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="4" width="24" height="36" rx="5" fill="#141c18" stroke="#e39a4f"/><path d="M10 14h24M10 30h24" stroke="#e39a4f"/></svg>
-  <svg class="chipf" data-speed="0.6" style="right:6%;top:14%;width:36px" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="12" fill="none" stroke="#5fd4a0" stroke-width="2"/><circle cx="18" cy="18" r="5" fill="#e39a4f"/></svg>
-  <div class="layer h-copy" data-speed="0.65" data-fade>
-    <div class="wrap"><div class="inner">
-      <div class="eyebrow">Embedded · PCB · UAV</div>
-      <h1>From <em>schematic</em> to flashed firmware.</h1>
-      <p class="lead">I’m Selim, an electrical &amp; electronics engineer (final year) who designs STM32 boards in KiCad and writes the register-level C that brings them to life — from industrial motor controllers to fixed-wing UAV autopilots.</p>
-      <div class="btns">
-        <a class="btn primary" href="#work">See My Work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="mailto:selimcoskun.ee@gmail.com">Get in Touch</a>
-      </div>
-    </div></div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
-</section>
+<!-- ================= HERO: one continuous 3D shot, from the assembled board to its layers ================= -->
+  <section class="scene tour" data-scene="tour" style="--len:760vh" aria-label="Introduction">
+    <div id="work" class="mark-work"></div>
+    <div class="pin">
+      <div class="stage"><picture class="poster"><img src="assets/hero.webp" width="1500" height="874" alt="The AFSUAM Master H7, a four-layer STM32H743 controller board with ten green motor terminals" fetchpriority="low"></picture><canvas id="board3d" aria-hidden="true"></canvas></div>
+      <div class="hcopy" id="hcopy"><div class="wrap"><div class="inner">
+        <div class="eyebrow">Embedded · PCB · UAV</div>
+        <h1>From <em>schematic</em> to flashed firmware.</h1>
+        <p class="lead">I’m Selim, an electrical &amp; electronics engineer (final year) who designs STM32 boards in KiCad and writes the register-level C that brings them to life — from industrial motor controllers to fixed-wing UAV autopilots.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">See My Work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="mailto:selimcoskun.ee@gmail.com">Get in Touch</a>
+        </div>
+      </div></div><div class="scroll-cue" aria-hidden="true">Scroll to fly over the board<i></i></div></div>
+      <div class="side"><div class="wrap"><div class="col">
+        <p class="stitle">AFSUAM Master H7, my graduation project</p>
+        <div class="steps2">
+          <div class="st"><h3>A master board that replaces a PLC</h3><p>It drives up to 10 motor channels on a production line, reads a UHF RFID reader over Ethernet, and coordinates ESP32 nodes and an energy meter.</p></div>
+          <div class="st"><h3>One Cortex-M7 runs it all</h3><p>STM32H743ZIT6 at 480&nbsp;MHz in an LQFP-144 package, in the middle of the board.</p></div>
+          <div class="st"><h3>10/100 Ethernet</h3><p>A DP83848I PHY on RMII. This is the link to the RFID reader.</p></div>
+          <div class="st"><h3>Ten motor channels</h3><p>Each terminal carries PWM, direction, enable, fault, current sense and ground. Buffers lift the 3.3&nbsp;V signals to 5&nbsp;V.</p></div>
+          <div class="st"><h3>A stop that needs no software</h3><p>The normally closed E-stop loop cuts the motor buffers in hardware, whatever the firmware is doing.</p></div>
+          <div class="st"><h3>CAN, RS-485 and USB-C</h3><p>Fieldbus ports with switchable 120&nbsp;Ω termination, next to the USB-C port for a PC.</p></div>
+          <div class="st"><h3>Four layers, taken apart</h3><p>The real copper of the board, straight from KiCad.</p>
+            <ul class="lay"><li><i style="background:#e39a4f"></i>Signal</li><li><i style="background:#5fd4a0"></i>Ground plane</li><li><i style="background:#f3b878"></i>3.3 V plane</li><li><i style="background:#e39a4f"></i>Signal</li></ul></div>
+        </div>
+        <div class="ticks" aria-hidden="true"></div>
+      </div></div></div>
+    </div>
+  </section>
+
 
 <main id="main" tabindex="-1">
-  <!-- stats -->
-  <div class="wrap" style="z-index:2">
-    <div class="stats reveal">
-      <div class="stat"><b>4-layer</b><span>STM32H7 board, 284 footprints, DRC/ERC clean</span></div>
-      <div class="stat"><b>8</b><span>open-source bare-metal STM32 firmware repos</span></div>
-      <div class="stat"><b>4</b><span>STM32 families used: F1, F4, F7 and H7</span></div>
-      <div class="stat"><b>5</b><span>larger hardware / firmware / tooling projects</span></div>
+  <!-- ================= NUMBERS ================= -->
+  <section class="nums" data-scene="nums" data-flow aria-label="At a glance"><div class="wrap">
+    <div class="num"><b><i data-n="296">296</i></b><span>footprints on one four-layer STM32H7 board, DRC and ERC clean</span></div>
+    <div class="num"><b><i data-n="8">8</i></b><span>open-source bare-metal STM32 firmware repos</span></div>
+    <div class="num"><b><i data-n="4">4</i></b><span>STM32 families used: F1, F4, F7 and H7</span></div>
+    <div class="num"><b><i data-n="480">480</i><small>MHz</small></b><span>the clock tree my graduation firmware sets up from a 25&nbsp;MHz crystal</span></div>
+  </div></section>
+
+  <!-- ================= SERVICES: traces become a board, the board gets its code ================= -->
+  <section class="scene svcs" id="services" data-scene="svc" style="--len:520vh"><div class="pin"><div class="wrap">
+    <div class="sl">
+      <h2>Hardware and the code that runs on it.</h2>
+      <ol id="sl">
+        <li class="on"><h3>PCB design in KiCad</h3><div><p>Schematic, 2 to 4 layer layout, power and ground planning, and DRC-clean Gerber, BOM and CPL for JLCPCB or PCBWay. I also review existing boards.</p></div></li>
+        <li><h3>STM32 firmware</h3><div><p>Bare-metal or HAL drivers for SPI, I²C, UART, DMA, ADC, timers, CAN and Ethernet. Board bring-up, and HardFault, DMA and cache debugging on F4, F7 and H7.</p></div></li>
+        <li><h3>UAV and flight control</h3><div><p>Sensor drivers, attitude estimation, control loops, MAVLink telemetry, and software-in-the-loop testing with Gazebo and JSBSim.</p></div></li>
+        <li><h3>Tools for your hardware</h3><div><p>Desktop tools in Rust or Python: serial and MAVLink monitors, field-device simulators, test consoles and dashboards.</p></div></li>
+      </ol>
     </div>
-  </div>
-
-  <!-- ================= SERVICES ================= -->
-  <section class="s" id="services">
-    <div class="ghost" data-x="-0.35" style="top:40px">SERVICES · SERVICES</div>
-    <div class="wrap">
-      <div class="shead">
-        <div class="kicker reveal">What I do</div>
-        <h2 class="reveal d1">Hardware and the code that runs on it.</h2>
-        <p class="reveal d2">Small, well-scoped milestones with written updates and deliverables you can test.</p>
-      </div>
-      <div class="services">
-        <div data-speed="0.04"><div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>STM32 Firmware</h3><p>Bare-metal or HAL drivers for SPI, I²C, UART, DMA, ADC, timers, CAN and Ethernet. New-board bring-up and HardFault / DMA / cache debugging on F4, F7 and H7.</p></div></div>
-        <div data-speed="-0.04"><div class="svc reveal d1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h4v4M17 17h-4v-4M7 17l4-4M11 7h6v4"/><circle cx="7" cy="7" r="1"/><circle cx="17" cy="17" r="1"/></svg></div><h3>PCB Design in KiCad</h3><p>Schematic capture, 2–4 layer layout, power and ground planning, DRC/ERC-clean output, Gerber/BOM/CPL ready for JLCPCB or PCBWay. Reviews of existing boards.</p></div></div>
-        <div data-speed="0.04"><div class="svc reveal d2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l8-2 4-7 2 1-2 6 6-1 2 2-6 2 2 6-2 1-4-7-8 1z"/></svg></div><h3>UAV &amp; Flight Control</h3><p>Sensor drivers, attitude estimation, control loops, MAVLink telemetry and software-in-the-loop testing with Gazebo and JSBSim.</p></div></div>
-        <div data-speed="-0.04"><div class="svc reveal d3"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2-3 2M12 13h5"/></svg></div><h3>Hardware Tools</h3><p>Desktop and PC-side tools for your hardware in Rust or Python: serial/MAVLink monitors, field-device simulators, test consoles and dashboards.</p></div></div>
-      </div>
+    <div class="show" id="show" aria-hidden="true">
+      <div class="vis v1"><div class="bd"><div class="tr"></div><img src="assets/top.webp" width="1500" height="1116" alt=""><i class="beam"></i></div></div>
+      <div class="vis v2"><pre id="code"></pre><div class="reg"><div class="bits" id="bits"></div><svg id="pwm" viewBox="0 0 600 90" preserveAspectRatio="none"><path fill="none" stroke="#5fd4a0" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div></div>
+      <div class="vis v3"><svg id="pfd" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06140f"/><stop offset="1" stop-color="#2b8565"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a4f22"/><stop offset=".55" stop-color="#1c1009"/></linearGradient><clipPath id="ct"><rect x="0" y="110" width="800" height="420"/></clipPath></defs>
+        <g id="hz"><rect x="-900" y="-1180" width="2600" height="1500" fill="url(#sk)"/><rect x="-900" y="320" width="2600" height="1500" fill="url(#gr)"/><path d="M-900 320H1700" stroke="#f4fff9" stroke-width="3"/><g id="lad" stroke="#f4fff9" stroke-width="2.5" fill="#f4fff9"></g></g>
+        <g id="arc" fill="none" stroke="#f4fff9" stroke-width="2.5" opacity=".9"></g><path id="ptr" d="M400 78l-13 24h26z" fill="#f3b878"/>
+        <path d="M250 320h90l24 26M550 320h-90l-24 26" fill="none" stroke="#111814" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M250 320h90l24 26M550 320h-90l-24 26" fill="none" stroke="#f3a24f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="400" cy="320" r="6" fill="#f3a24f"/>
+        <g clip-path="url(#ct)" class="tape"><rect x="44" y="110" width="104" height="420" fill="#07110d" opacity=".62"/><g id="spd"></g><rect x="652" y="110" width="104" height="420" fill="#07110d" opacity=".62"/><g id="hgt"></g></g>
+        <path d="M44 292h104l20 28-20 28H44z" fill="#0b1511" stroke="#f3b878" stroke-width="2"/><path d="M756 292H652l-20 28 20 28h104z" fill="#0b1511" stroke="#f3b878" stroke-width="2"/><text id="spt" x="98" y="331" class="big">0</text><text id="hgtt" x="702" y="331" class="big">0</text><text x="96" y="98">m/s</text><text x="704" y="98">m</text></svg></div>
+      <div class="vis v4"><div class="bar4"><b>Field-unit simulator</b><span>RS-485, Modbus RTU</span></div><canvas id="osc"></canvas><ul id="modes"><li>Normal</li><li>Jam</li><li>Bearing fault</li><li>Frozen heartbeat</li></ul></div>
     </div>
-  </section>
+  </div></div></section>
 
-  <!-- ================= WORK ================= -->
-  <div id="work"><h2 class="sr-only">Selected Work</h2></div>
-
-  <!-- 01 AFSUAM board -->
-  <section class="case">
-    <div class="ghost" data-x="0.3" style="top:30px">HARDWARE</div>
-    <div class="wrap grid">
-      <div class="visual">
-        <div class="collage">
-          <div class="c1" data-speed="0.08"><img src="assets/pcb-iso.png" alt="Isometric 3D render of the AFSUAM Master H7 board" width="1600" height="1000" loading="lazy"></div>
-          <div class="c3" data-speed="-0.22"><div class="tagbox"><b>4 layers</b><br>SIG · GND · 3V3 · SIG</div></div>
+  <!-- ================= WORK: scroll scenes ================= -->
+  <h2 class="sr-only">Selected Work</h2>
+  <!-- 2. firmware: modules wire themselves to the core -->
+  <section class="scene" data-scene="fw" style="--len:330vh">
+    <div class="pin"><div class="wrap split">
+      <div class="words">
+        <p class="stitle">Bare-metal firmware for the same board</p>
+        <div class="steps2">
+          <div class="st"><h3>Registers, not HAL</h3><p>Written directly against CMSIS: a 480&nbsp;MHz clock tree from a 25&nbsp;MHz crystal, SysTick and DWT timing, independent watchdog.</p></div>
+          <div class="st"><h3>Safety comes before motion</h3><p>A three-layer safety state machine sits between the application and every motor output.</p></div>
+          <div class="st"><h3>Then it starts talking</h3><p>Modbus RTU, CAN, Ethernet and Wi-Fi. A Python simulator plays the field units, faults included, so the bus is tested without hardware.</p></div>
+          <div class="st"><h3>Next: hearing a motor fail</h3><p>A 23-feature vector per motor feeds an INT8 autoencoder that flags anomalies. Board bring-up comes first.</p></div>
         </div>
-        <div class="thumbs">
-          <div data-speed="-0.06"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>top view</span></div><img src="assets/pcb-top.png" alt="Top view of the board" width="1600" height="1000" loading="lazy"></div></div>
-          <div data-speed="0.06"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>bottom view</span></div><img src="assets/pcb-bottom.png" alt="Bottom view of the board" width="1600" height="1000" loading="lazy"></div></div>
+        <div class="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="fw" id="fw">
+        <div class="mc"><b>STM32H743</b><span>Cortex-M7, 480 MHz</span><span>Superloop and safety state machine</span></div>
+        <div class="mod l" data-at="1" style="order:1"><b>Motor control</b><span>10 PWM channels with ramps</span></div>
+        <div class="mod r" data-at="2" style="order:2"><b>Modbus RTU</b><span>RS-485 master, CRC-16</span></div>
+        <div class="mod l" data-at="1" style="order:3"><b>Current sensing</b><span>16-bit ADC, features every second</span></div>
+        <div class="mod r" data-at="2" style="order:4"><b>CAN</b><span>FDCAN1 with loopback test</span></div>
+        <div class="mod l" data-at="1" style="order:5"><b>Safety</b><span>E-stop, eFuse, watchdog</span></div>
+        <div class="mod r" data-at="2" style="order:6"><b>Ethernet</b><span>RMII, PHY over MDIO</span></div>
+        <div class="mod l" data-at="0" style="order:7"><b>Test console</b><span>Commands over UART</span></div>
+        <div class="mod r" data-at="2" style="order:8"><b>Wi-Fi link</b><span>USART3 to an ESP32</span></div>
+        <div class="mod wide" data-at="3" style="order:9"><b>Anomaly detection</b><span>23 features into an INT8 autoencoder</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 3. autopilot: one flight, flown by the scroll bar -->
+  <section class="scene fly" data-scene="fly" style="--len:440vh">
+    <div class="pin">
+      <div class="air"><img class="poster" src="assets/flight.webp" width="1500" height="900" loading="lazy" alt="A fixed-wing aircraft flying a mission over terrain drawn as contour lines"><canvas id="sky3d" aria-hidden="true"></canvas></div>
+      <div class="words"><div class="wrap"><div class="col">
+        <p class="stitle">Fixed-wing autopilot, Teknofest UAV team</p>
+        <div class="steps2">
+          <div class="st"><h3>Takeoff</h3><p>IMU, barometer, GPS and airspeed drivers feed the attitude estimate. The aircraft rotates and climbs by itself.</p></div>
+          <div class="st"><h3>Mission</h3><p>Cascaded loops hold speed and altitude, then attitude, then rates. MAVLink sends telemetry; flash keeps the log.</p></div>
+          <div class="st"><h3>Target dive</h3><p>It dives at a marker on the ground, then pulls out on its own.</p></div>
+          <div class="st"><h3>Landing</h3><p>Every phase is flown in simulation first: Gazebo and JSBSim run in lockstep with the real control code.</p></div>
         </div>
-      </div>
-      <div data-speed="-0.05"><div class="reveal">
-        <div class="idx"><b>01</b> / 05 · Graduation project</div>
-        <h3>AFSUAM Master H7 — Industrial Master Controller</h3>
-        <p class="desc">A PLC-replacement master board for a production line: it drives up to 10 motor channels, reads a UHF RFID reader over Ethernet and coordinates ESP32 slave nodes and an energy meter.</p>
-        <ul>
-          <li>STM32H743ZIT6 (Cortex-M7, LQFP-144) on a 4-layer stack-up with solid GND and 3V3 planes.</li>
-          <li>10/100 Ethernet (DP83848I), CAN, RS-485 with switchable 120&nbsp;Ω termination, USB-C, ESP32 Wi-Fi link.</li>
-          <li>Hardware E-stop loop and PTC-protected input; 8 functional schematic sheets.</li>
-          <li>DRC and ERC at zero; connector footprints checked against manufacturer drawings; Gerber, BOM and pick-and-place generated.</li>
-        </ul>
-        <div class="chips" translate="no"><span class="chip">KiCad 10</span><span class="chip">STM32H743</span><span class="chip">Ethernet PHY</span><span class="chip">CAN</span><span class="chip">RS-485</span><span class="chip">DFM</span></div>
-      </div></div>
+        <div class="ticks" aria-hidden="true"></div>
+      </div></div></div>
+      <div class="status"><i></i><span>Written in C for STM32H7. The source is private to the team; I can walk you through the architecture.</span></div>
     </div>
   </section>
 
-  <!-- 02 AFSUAM firmware -->
-  <section class="case flip">
-    <div class="ghost" data-x="-0.3" style="top:30px">BARE-METAL</div>
-    <div class="wrap grid">
-      <div class="visual" data-speed="-0.08">
-        <div class="frame reveal"><div class="bar"><i></i><i></i><i></i><span>firmware architecture</span></div><div class="body">
-          <svg class="dg" translate="no" viewBox="0 0 640 400" role="img" aria-label="Firmware architecture: 11 bare-metal modules around the STM32H743 core">
-            <defs><marker id="mk1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e39a4f"/></marker></defs>
-            <path class="w" d="M190 62H214V152H230"/><path class="w" d="M190 132H206V176H230"/><path class="w" d="M190 202H206V224H230"/><path class="w" d="M190 272H214V248H230"/>
-            <path class="w" d="M450 62H426V152H410"/><path class="w" d="M450 132H434V176H410"/><path class="w" d="M450 202H434V224H410"/><path class="w" d="M450 272H426V248H410"/>
-            <path class="w2 flow" d="M320 270V330"/>
-            <g class="v"><circle cx="230" cy="152" r="3.5"/><circle cx="230" cy="176" r="3.5"/><circle cx="230" cy="224" r="3.5"/><circle cx="230" cy="248" r="3.5"/><circle cx="410" cy="152" r="3.5"/><circle cx="410" cy="176" r="3.5"/><circle cx="410" cy="224" r="3.5"/><circle cx="410" cy="248" r="3.5"/></g>
-            <rect class="core" x="230" y="130" width="180" height="140" rx="10"/>
-            <text class="h" x="320" y="168" text-anchor="middle">STM32H743ZIT6</text>
-            <text x="320" y="188" text-anchor="middle">Cortex-M7 · 480 MHz</text>
-            <text class="k" x="320" y="222" text-anchor="middle">superloop +</text>
-            <text class="k" x="320" y="240" text-anchor="middle">3-layer safety FSM</text>
-            <g>
-              <rect class="n" x="20" y="40" width="170" height="44" rx="8"/><text class="h" x="34" y="59">motor_ctrl</text><text x="34" y="75">10× PWM · ramp · DIR/EN</text>
-              <rect class="n" x="20" y="110" width="170" height="44" rx="8"/><text class="h" x="34" y="129">current_adc</text><text x="34" y="145">16-bit · 1 s features</text>
-              <rect class="n" x="20" y="180" width="170" height="44" rx="8"/><text class="h" x="34" y="199">gpio_safety</text><text x="34" y="215">E-stop · eFuse · IWDG</text>
-              <rect class="n" x="20" y="250" width="170" height="44" rx="8"/><text class="h" x="34" y="269">uart_cli</text><text x="34" y="285">test console</text>
-              <rect class="n" x="450" y="40" width="170" height="44" rx="8"/><text class="h" x="464" y="59">rs485_modbus</text><text x="464" y="75">RTU master · CRC-16</text>
-              <rect class="n" x="450" y="110" width="170" height="44" rx="8"/><text class="h" x="464" y="129">can_fd</text><text x="464" y="145">FDCAN1 · loopback</text>
-              <rect class="n" x="450" y="180" width="170" height="44" rx="8"/><text class="h" x="464" y="199">eth_phy</text><text x="464" y="215">RMII · DP83848I MDIO</text>
-              <rect class="n" x="450" y="250" width="170" height="44" rx="8"/><text class="h" x="464" y="269">wifi_uart</text><text x="464" y="285">USART3 → ESP32</text>
-              <rect class="dash" x="150" y="330" width="340" height="48" rx="8"/><text class="h" x="320" y="350" text-anchor="middle">anomaly_hook</text><text x="320" y="367" text-anchor="middle">23-feature vector → INT8 autoencoder</text>
-            </g>
-          </svg>
-        </div></div>
+  <!-- 4. LLRP: messages cross the wire one by one -->
+  <section class="scene" data-scene="llrp" style="--len:440vh">
+    <div class="pin"><div class="wrap split rev">
+      <div class="words">
+        <p class="stitle">RFID reader client, open source</p>
+        <div class="steps2">
+          <div class="st"><h3>Ethernet without a network stack</h3><p>An STM32F407 drives a W5500 chip at register level. No HAL, no RTOS, no TCP/IP library.</p></div>
+          <div class="st"><h3>Setting up the reader</h3><p>Four LLRP messages clear, load, enable and start the inventory on an industrial UHF reader.</p></div>
+          <div class="st"><h3>Tags stream back</h3><p>A bounds-checked parser extracts EPC-96, antenna and signal strength. If the link drops, it reconnects by itself.</p></div>
+        </div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="links"><a class="btn" href="https://github.com/Selimc1/W5500_LLRP_RFID_Reader" rel="noopener">View source</a></div>
       </div>
-      <div data-speed="0.05"><div class="reveal">
-        <div class="idx"><b>02</b> / 05 · Graduation project</div>
-        <h3>Bare-Metal Firmware for the Master Board</h3>
-        <p class="desc">Phase-1 firmware for the board above, written directly against CMSIS registers — no HAL — with a layered safety state machine around every motor output.</p>
-        <ul>
-          <li>480&nbsp;MHz clock tree from a 25&nbsp;MHz crystal, SysTick and DWT timing, independent watchdog.</li>
-          <li>10-channel PWM with ramps across TIM1/TIM8/TIM4; 16-bit current sampling with per-second feature extraction.</li>
-          <li>Modbus RTU master over RS-485, FDCAN, Ethernet PHY management and a serial test console.</li>
-          <li>A Python RS-485 field-unit simulator (normal, jam, bearing-fault and frozen-heartbeat modes) to test without hardware.</li>
-        </ul>
-        <div class="chips" translate="no"><span class="chip">C · CMSIS</span><span class="chip">Modbus RTU</span><span class="chip">FDCAN</span><span class="chip">Python</span><span class="chip">Makefile</span></div>
-        <div class="status wip"><i></i>Phase 1 written · board bring-up and ML anomaly detection next</div>
-      </div></div>
-    </div>
+      <div class="belt"><svg id="rfid" viewBox="0 0 900 640" role="img" aria-label="An STM32F407 sets up a UHF RFID reader over Ethernet, then receives a report for every tagged box that passes on the conveyor">
+        <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fe0a6" stop-opacity=".5"/><stop offset="1" stop-color="#5fe0a6" stop-opacity="0"/></linearGradient><linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b3330"/><stop offset="1" stop-color="#0d1210"/></linearGradient><linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c98d52"/><stop offset="1" stop-color="#8a5a2f"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ffd3a0"/><stop offset="1" stop-color="#f08b36" stop-opacity="0"/></radialGradient><radialGradient id="gg"><stop stop-color="#fff"/><stop offset=".3" stop-color="#9bffd0"/><stop offset="1" stop-color="#2fae78" stop-opacity="0"/></radialGradient><clipPath id="cl"><rect x="0" y="330" width="900" height="310"/></clipPath></defs>
+        <path d="M230 96H640" stroke="#24352c" stroke-width="16" stroke-linecap="round"/><path id="wire" d="M230 96H640" stroke="#f0a052" stroke-width="4" stroke-linecap="round" stroke-dasharray="410" stroke-dashoffset="410"/>
+        <g id="pinsv" stroke="#aab4ae" stroke-width="7"></g><rect x="62" y="26" width="160" height="140" rx="14" fill="url(#cb)" stroke="#46554d"/><circle cx="82" cy="46" r="6" fill="#060908"/><text x="142" y="94" class="t1">STM32F407</text><text x="142" y="120" class="t2">+ W5500</text>
+        <path id="cone1" d="M690 176 560 512H900L800 176Z" fill="url(#cone)"/><g id="arcs" fill="none" stroke="#7dffbf" stroke-width="3" stroke-linecap="round"></g>
+        <rect x="640" y="20" width="210" height="146" rx="18" fill="url(#cb)" stroke="#46554d"/><rect x="668" y="166" width="154" height="14" rx="5" fill="#dfe8e2"/><circle id="rled" cx="818" cy="46" r="7" fill="#33473c"/><text x="745" y="94" class="t1">UHF reader</text><text x="745" y="120" class="t2">port 5084</text>
+        <text id="msg" x="435" y="62" class="msg"></text><circle id="pkt" r="24" cy="96" fill="url(#gl)"/>
+        <g id="log" class="log"></g>
+        <g clip-path="url(#cl)"><g id="boxes"></g></g><rect x="-20" y="548" width="940" height="26" rx="13" fill="#1a2420" stroke="#3c4c43"/><g id="rolls"></g></svg></div>
+    </div></div>
   </section>
 
-  <!-- 03 Flight controller -->
-  <section class="case">
-    <div class="ghost" data-x="0.3" style="top:30px">AUTOPILOT</div>
-    <div class="wrap grid">
-      <div class="visual" data-speed="-0.08">
-        <div class="frame reveal"><div class="bar"><i></i><i></i><i></i><span>control architecture</span></div><div class="body">
-          <svg class="dg" translate="no" viewBox="0 0 640 410" role="img" aria-label="Flight controller architecture from sensors through estimation, guidance and control to actuators, closed through SITL simulation">
-            <defs><marker id="mk2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e39a4f"/></marker></defs>
-            <path class="w" d="M149 64V104M281 64V104M413 64V104M545 64V104" marker-end="url(#mk2)"/>
-            <path class="w" d="M350 148V176M350 230V258M350 312V340" marker-end="url(#mk2)"/>
-            <path class="w2 flow" d="M210 364H40V44H90"/>
-            <rect class="n" x="90" y="24" width="118" height="40" rx="8"/><text class="h" x="149" y="49" text-anchor="middle">IMU</text>
-            <rect class="n" x="222" y="24" width="118" height="40" rx="8"/><text class="h" x="281" y="49" text-anchor="middle">Barometer</text>
-            <rect class="n" x="354" y="24" width="118" height="40" rx="8"/><text class="h" x="413" y="49" text-anchor="middle">GPS</text>
-            <rect class="n" x="486" y="24" width="118" height="40" rx="8"/><text class="h" x="545" y="49" text-anchor="middle">Airspeed</text>
-            <rect class="core" x="120" y="104" width="460" height="44" rx="8"/><text class="h" x="350" y="131" text-anchor="middle">State estimation · AHRS</text>
-            <rect class="n" x="120" y="178" width="460" height="52" rx="8"/><text class="h" x="350" y="199" text-anchor="middle">Guidance &amp; flight modes</text><text x="350" y="218" text-anchor="middle">takeoff · mission · landing · target dive</text>
-            <rect class="n" x="120" y="260" width="460" height="52" rx="8"/><text class="h" x="350" y="281" text-anchor="middle">Control loops</text><text x="350" y="300" text-anchor="middle">speed &amp; altitude → attitude → rates</text>
-            <rect class="core" x="210" y="342" width="280" height="44" rx="8"/><text class="h" x="350" y="369" text-anchor="middle">Servo &amp; throttle PWM</text>
-            <text class="k" transform="translate(28 300) rotate(-90)">SITL · Gazebo + JSBSim lockstep</text>
-            <rect class="dash" x="510" y="342" width="110" height="44" rx="8"/><text x="565" y="361" text-anchor="middle">MAVLink</text><text x="565" y="376" text-anchor="middle">telemetry</text>
-            <path class="w2" d="M490 364H510"/>
-          </svg>
-        </div></div>
+  <!-- 5. PI loop: scrolling is time -->
+  <section class="scene" data-scene="pid" style="--len:400vh">
+    <div class="pin"><div class="wrap split">
+      <div class="words">
+        <p class="stitle">DC motor speed control, open source</p>
+        <div class="steps2">
+          <div class="st"><h3>Scroll to start the motor</h3><p>A PI loop runs every 100&nbsp;ms in the SysTick interrupt of an STM32F407 and drives the motor with 1&nbsp;kHz PWM.</p></div>
+          <div class="st"><h3>It settles on the setpoint</h3><p>A slot sensor counts pulses on EXTI1. A slew limit and an EMA filter clean up the measurement.</p></div>
+          <div class="st"><h3>Now the shaft jams</h3><p>Speed collapses and the loop pushes the PWM to its limit.</p></div>
+          <div class="st"><h3>And it recovers</h3><p>The integral is clamped against wind-up, so the speed comes back to the setpoint after the overshoot.</p></div>
+        </div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="links"><a class="btn" href="https://github.com/Selimc1/PID_Motor_Speed_Control" rel="noopener">View source</a></div>
       </div>
-      <div data-speed="0.05"><div class="reveal">
-        <div class="idx"><b>03</b> / 05 · Teknofest UAV team</div>
-        <h3>Fixed-Wing UAV Flight Controller</h3>
-        <p class="desc">Custom autopilot firmware in C for a fixed-wing competition aircraft — sensor drivers to autonomous landing — validated in simulation before it ever touches the airframe.</p>
-        <ul>
-          <li>Drivers for IMU, barometer, GPS and airspeed; attitude estimation (AHRS).</li>
-          <li>Cascaded speed, altitude and attitude control; autonomous takeoff, mission, landing and target-dive modes.</li>
-          <li>Software-in-the-loop rig: Gazebo and JSBSim in lockstep with the real control code.</li>
-          <li>Ported to the team’s STM32H755 avionics board; MAVLink telemetry and onboard flash logging.</li>
-        </ul>
-        <div class="chips" translate="no"><span class="chip">C</span><span class="chip">STM32H7</span><span class="chip">MAVLink</span><span class="chip">SITL</span><span class="chip">Gazebo</span><span class="chip">JSBSim</span></div>
-        <div class="status"><i></i>Source private to the team — architecture walkthrough on request</div>
-      </div></div>
-    </div>
+      <div><div class="rig">
+        <figure><svg id="chart" role="img" aria-label="Simulated motor speed: it settles at 1500 rpm, drops while the shaft is jammed, then recovers"></svg></figure>
+        <pre id="uart" aria-hidden="true"></pre>
+        <div class="mot"><svg viewBox="0 0 120 120" width="112" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0d1210" stroke="#34463c" stroke-width="2"/><g id="disk"><path fill-rule="evenodd" fill="#e39a4f" d="M60 12a48 48 0 1 0 .01 0ZM55 18h10v20H55ZM55 82h10v20H55ZM18 55h20v10H18ZM82 55h20v10H82Z"/><circle cx="60" cy="60" r="9" fill="#111814"/><circle cx="60" cy="60" r="3.5" fill="#f3b878"/></g></svg></div>
+      </div>
+      <p class="fine">Simulation, not a bench measurement: the repository’s gains and filters (Kp 0.897, Ki 0.39) against an assumed motor of 4000 rpm at full PWM.</p></div>
+    </div></div>
   </section>
 
-  <!-- 04 RFID / LLRP -->
-  <section class="case flip">
-    <div class="ghost" data-x="-0.3" style="top:30px">PROTOCOLS</div>
-    <div class="wrap grid">
-      <div class="visual" data-speed="-0.08">
-        <div class="frame reveal"><div class="bar"><i></i><i></i><i></i><span>LLRP session</span></div><div class="body">
-          <svg class="dg" translate="no" viewBox="0 0 640 390" role="img" aria-label="LLRP sequence: TCP connect, DELETE, ADD, ENABLE and START ROSPEC, then a loop of tag reports and keep-alives">
-            <defs>
-              <marker id="mk3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e39a4f"/></marker>
-              <marker id="mk4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5fd4a0"/></marker>
-            </defs>
-            <rect class="core" x="40" y="16" width="220" height="48" rx="8"/><text class="h" x="150" y="37" text-anchor="middle">STM32F407 + W5500</text><text x="150" y="54" text-anchor="middle">SPI · register level</text>
-            <rect class="n" x="380" y="16" width="220" height="48" rx="8"/><text class="h" x="490" y="37" text-anchor="middle">UHF RFID reader</text><text x="490" y="54" text-anchor="middle">TCP port 5084</text>
-            <path class="dash" d="M150 64V382M490 64V382"/>
-            <g>
-              <path class="w" d="M150 98H482" marker-end="url(#mk3)"/><text x="320" y="92" text-anchor="middle">TCP connect</text>
-              <path class="w" d="M150 128H482" marker-end="url(#mk3)"/><text class="k" x="320" y="122" text-anchor="middle">DELETE_ROSPEC</text>
-              <path class="w" d="M150 158H482" marker-end="url(#mk3)"/><text class="k" x="320" y="152" text-anchor="middle">ADD_ROSPEC</text>
-              <path class="w" d="M150 188H482" marker-end="url(#mk3)"/><text class="k" x="320" y="182" text-anchor="middle">ENABLE_ROSPEC</text>
-              <path class="w" d="M150 218H482" marker-end="url(#mk3)"/><text class="k" x="320" y="212" text-anchor="middle">START_ROSPEC</text>
-            </g>
-            <rect class="dash" x="100" y="238" width="440" height="138" rx="10"/><text x="114" y="256">loop · inventory</text>
-            <path class="w2 flow" d="M490 290H158" marker-end="url(#mk4)"/><text class="h" x="320" y="284" text-anchor="middle">RO_ACCESS_REPORT</text><text x="320" y="306" text-anchor="middle">EPC-96 · antenna · peak RSSI</text>
-            <path class="w2" d="M490 330H158" marker-end="url(#mk4)"/><text x="320" y="324" text-anchor="middle">KEEPALIVE</text>
-            <path class="w" d="M150 360H482" marker-end="url(#mk3)"/><text x="320" y="354" text-anchor="middle">KEEPALIVE_ACK</text>
-          </svg>
-        </div></div>
-      </div>
-      <div data-speed="0.05"><div class="reveal">
-        <div class="idx"><b>04</b> / 05 · Open source</div>
-        <h3>RFID Reader Client over Raw Ethernet</h3>
-        <p class="desc">An STM32F407 that talks to industrial UHF RFID readers using LLRP, with a WIZnet W5500 Ethernet chip driven at register level — no HAL, no RTOS, no TCP/IP stack.</p>
-        <ul>
-          <li>W5500 driver written from the datasheet: network registers, TCP client socket, TX/RX buffer pointers and PHY link check.</li>
-          <li>Socket state machine with automatic reconnect and a fresh source port on every attempt.</li>
-          <li>LLRP setup sequence (DELETE / ADD / ENABLE / START_ROSPEC) and KEEPALIVE handling to hold the session open.</li>
-          <li>Bounds-checked RO_ACCESS_REPORT parser that extracts EPC-96, antenna ID and peak RSSI for every tag.</li>
-        </ul>
-        <div class="chips" translate="no"><span class="chip">C · CMSIS</span><span class="chip">STM32F407</span><span class="chip">WIZnet W5500</span><span class="chip">SPI</span><span class="chip">LLRP</span><span class="chip">TCP</span></div>
-        <div class="btns" style="margin-top:22px"><a class="btn" href="https://github.com/Selimc1/W5500_LLRP_RFID_Reader" rel="noopener">View Source on GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div></div>
-    </div>
-  </section>
-
-  <!-- 05 PID motor control -->
-  <section class="case">
-    <div class="ghost" data-x="0.3" style="top:30px">CONTROL</div>
-    <div class="wrap grid">
-      <div class="visual" data-speed="-0.08">
-        <div class="frame reveal"><div class="bar"><i></i><i></i><i></i><span>speed control loop</span></div><div class="body">
-          <svg class="dg" translate="no" viewBox="0 0 640 390" role="img" aria-label="Control loop: UART setpoint into a PI controller every 100 ms, PWM to an L298N and DC motor, optical sensor feedback through filtering; below, an illustrative step response settling to the setpoint">
-            <defs><marker id="mk5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e39a4f"/></marker></defs>
-            <path class="w" d="M134 49H164M316 49H346M466 49H496" marker-end="url(#mk5)"/>
-            <path class="w2 flow" d="M561 74V116H510"/>
-            <path class="w2" d="M230 116H241V76" marker-end="url(#mk5)"/>
-            <rect class="n" x="16" y="24" width="118" height="50" rx="8"/><text class="h" x="75" y="45" text-anchor="middle">UART</text><text x="75" y="62" text-anchor="middle">SET:&lt;rpm&gt;</text>
-            <rect class="core" x="166" y="24" width="150" height="50" rx="8"/><text class="h" x="241" y="45" text-anchor="middle">PI controller</text><text x="241" y="62" text-anchor="middle">anti-windup · 100 ms</text>
-            <rect class="n" x="348" y="24" width="118" height="50" rx="8"/><text class="h" x="407" y="45" text-anchor="middle">TIM4 PWM</text><text x="407" y="62" text-anchor="middle">1 kHz · 0–1000</text>
-            <rect class="n" x="498" y="24" width="126" height="50" rx="8"/><text class="h" x="561" y="45" text-anchor="middle">L298N</text><text x="561" y="62" text-anchor="middle">DC motor</text>
-            <rect class="n" x="230" y="96" width="280" height="40" rx="8"/><text x="370" y="121" text-anchor="middle">LM393 → EXTI1 · slew limit + EMA</text>
-            <path d="M60 172V346H612" fill="none" stroke="#2b3a32" stroke-width="1.2"/>
-            <path class="w2" d="M60 214H612" style="animation:none"/>
-            <path class="w" stroke-width="2.4" d="M60 346C118 346 140 186 200 196S262 222 302 214S420 214 612 214"/>
-            <text class="k" x="548" y="206">setpoint</text>
-            <text x="30" y="182">rpm</text><text x="604" y="364">t</text>
-            <text x="336" y="380" text-anchor="middle">illustrative step response · tuned for &lt; 3 s settling</text>
-          </svg>
-        </div></div>
-      </div>
-      <div data-speed="0.05"><div class="reveal">
-        <div class="idx"><b>05</b> / 05 · Open source</div>
-        <h3>Closed-Loop DC Motor Speed Control</h3>
-        <p class="desc">Register-level speed control for a DC motor: optical encoder in, a tuned PI loop in the SysTick interrupt, PWM out — with the setpoint adjustable live over UART.</p>
-        <ul>
-          <li>PI controller (Kp 0.897, Ki 0.39) tuned for under 3&nbsp;s settling, with integral clamping against wind-up.</li>
-          <li>Speed from an LM393 slot sensor on EXTI1; a slew-rate limit and EMA filter clean up the 4-slot measurement.</li>
-          <li>1&nbsp;kHz PWM on TIM4 driving an L298N, with the output clamped to 0–1000.</li>
-          <li>Live setpoint commands and per-cycle telemetry over interrupt-driven UART.</li>
-        </ul>
-        <div class="chips" translate="no"><span class="chip">C · CMSIS</span><span class="chip">STM32F407</span><span class="chip">PI control</span><span class="chip">EXTI</span><span class="chip">TIM PWM</span><span class="chip">UART</span></div>
-        <div class="btns" style="margin-top:22px"><a class="btn" href="https://github.com/Selimc1/PID_Motor_Speed_Control" rel="noopener">View Source on GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div></div>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS MARQUEE ================= -->
-  <section class="s" style="padding:90px 0;border-top:1px solid var(--line)">
-    <div class="wrap"><div class="shead" style="margin-bottom:34px"><div class="kicker reveal">Toolbox</div><h2 class="reveal d1">What I work with.</h2></div></div>
-    <div class="marquee" aria-label="Skills" translate="no">
-      <div class="mq" data-x="-0.6" style="margin-left:-520px"><span class="hot">STM32</span><span>Embedded C</span><span class="cu">KiCad</span><span>CMSIS / bare-metal</span><span class="hot">STM32 HAL</span><span>DMA</span><span class="cu">4-layer PCB</span><span>SPI · I²C · UART</span><span>CAN / FDCAN</span><span class="hot">Ethernet PHY</span><span>Modbus RTU</span><span>RS-485</span></div>
-      <div class="mq" data-x="0.6" style="margin-left:-620px"><span>MAVLink</span><span class="cu">CMake · Make</span><span>SITL</span><span class="hot">Gazebo</span><span>JSBSim</span><span class="cu">Rust</span><span>Python</span><span class="hot">Git</span><span>Control systems</span><span>Sensor fusion</span><span class="cu">DFM · JLCPCB</span></div>
-    </div>
-  </section>
+  <!-- ================= SKILLS: every pin of the package is one ================= -->
+  <section class="scene chipsc" data-scene="chip" style="--len:300vh"><div class="pin"><div class="wrap">
+    <h2>What I work with.</h2>
+    <div class="ic" id="ic"><ul class="pins l"></ul><div class="body"><i></i><b translate="no">Selim Coşkun</b><p id="icg">Boards and silicon</p><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M20 60H70L90 80V120M180 60H130L110 80V120M20 140H60L80 160H120L140 140H180M100 20V70M100 130V180" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="72" y="72" width="56" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><ul class="pins r"></ul></div>
+  </div></div></section>
 
   <!-- ================= OPEN SOURCE ================= -->
-  <section class="s" id="code" style="border-top:1px solid var(--line)">
-    <div class="ghost" data-x="-0.35" style="top:40px">OPEN SOURCE</div>
-    <div class="wrap">
-      <div class="shead">
-        <div class="kicker reveal">Open source</div>
-        <h2 class="reveal d1">More register-level firmware, in public.</h2>
-        <p class="reveal d2">6 more STM32 projects written against CMSIS only — no HAL — each with a README that explains the design.</p>
-      </div>
-      <div class="repos">
-        <div data-speed="0.06"><a class="repo reveal" href="https://github.com/Selimc1/Smart_Greenhouse_BareMetal" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="d" d="M16 46H304"/><path class="w" d="M16 76C56 36 96 36 136 70S216 104 256 70S296 46 304 50"/><text x="224" y="38">fan on</text><text x="20" y="108">DHT11 → PWM fan</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F103</div><h3>Smart Greenhouse</h3><p>DHT11 single-wire driver, PWM fan control and an interrupt-driven door alarm.</p></div></a></div>
-        <div data-speed="-0.06"><a class="repo reveal d1" href="https://github.com/Selimc1/BMP280_Dual_Sensor_Driver" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><rect class="chipr" x="22" y="38" width="66" height="44" rx="6"/><text x="30" y="64">BMP280</text><rect class="chipr" x="232" y="38" width="66" height="44" rx="6"/><text x="240" y="64">BMP280</text><rect class="chipr" x="126" y="30" width="68" height="60" rx="6"/><text x="135" y="64">F407</text><path class="w" d="M88 60H126"/><path class="g" d="M194 60H232"/><text x="92" y="104">SPI1</text><text x="200" y="104">I²C1</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407 · SPI + I²C</div><h3>Dual BMP280 Driver</h3><p>2 pressure sensors at once — one on SPI, one on I²C — with register-level drivers.</p></div></a></div>
-        <div data-speed="0.1"><a class="repo reveal d2" href="https://github.com/Selimc1/BareMetal_Timer_ADC_UART" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="d" d="M20 95H120V30H304"/><g class="dot"><circle cx="24" cy="95" r="2.6"/><circle cx="48" cy="95" r="2.6"/><circle cx="72" cy="95" r="2.6"/><circle cx="96" cy="95" r="2.6"/><circle cx="120" cy="95" r="2.6"/><circle cx="132" cy="78.2" r="2.6"/><circle cx="144" cy="65.7" r="2.6"/><circle cx="156" cy="56.5" r="2.6"/><circle cx="168" cy="49.6" r="2.6"/><circle cx="180" cy="44.5" r="2.6"/><circle cx="192" cy="40.7" r="2.6"/><circle cx="204" cy="37.9" r="2.6"/><circle cx="216" cy="35.9" r="2.6"/><circle cx="228" cy="34.4" r="2.6"/><circle cx="240" cy="33.2" r="2.6"/><circle cx="252" cy="32.4" r="2.6"/><circle cx="264" cy="31.8" r="2.6"/><circle cx="276" cy="31.3" r="2.6"/><circle cx="288" cy="31" r="2.6"/><circle cx="300" cy="30.7" r="2.6"/></g><text x="20" y="22">1 kHz samples</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F401</div><h3>Step-Response ADC Logger</h3><p>1&nbsp;kHz timer-driven sampling with a step output for capturing system step responses.</p></div></a></div>
-        <div data-speed="0.06"><a class="repo reveal" href="https://github.com/Selimc1/EXTI_EStop_Button" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><circle cx="76" cy="60" r="36" fill="#3a1d12" stroke="#e39a4f" stroke-width="2"/><circle cx="76" cy="60" r="22" fill="#e39a4f" opacity=".85"/><text x="134" y="54">EXTI → wake</text><text x="134" y="74">from WFI sleep</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407</div><h3>Interrupt E-Stop</h3><p>Reusable EXTI driver with WFI low-power sleep until an emergency-stop event.</p></div></a></div>
-        <div data-speed="-0.06"><a class="repo reveal d1" href="https://github.com/Selimc1/EXTI_MultiSensor" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="w" d="M16 34H70V18H100V34H190V18H214V34H304"/><path class="g" d="M16 66H40V50H120V66H230V50H260V66H304"/><path class="w" d="M16 98H140V82H160V98H250V82H290V98H304"/></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407</div><h3>EXTI Multi-Sensor</h3><p>3 digital sensor modules, each on its own external-interrupt line, fully interrupt-driven.</p></div></a></div>
-        <div data-speed="0.1"><a class="repo reveal d2" href="https://github.com/Selimc1/ADC_UART_Monitoring" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="g" d="M16 80L50 40L84 70L118 30L152 60"/><path class="w" d="M170 60H206" marker-end="none"/><path class="w" d="M198 52L208 60L198 68"/><rect class="chipr" x="220" y="40" width="84" height="40" rx="6"/><text x="232" y="65">1650 mV</text><text x="20" y="110">ADC1 → USART2</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407</div><h3>ADC UART Monitoring</h3><p>Analog reading streamed in millivolts to a PC, with printf retargeted to the UART.</p></div></a></div>
+  <section class="scene code" id="code" data-scene="code">
+    <div class="pin">
+      <div class="wrap"><div class="shead"><h2>More of my work, in public.</h2><p>A desktop app, and six more STM32 projects written against CMSIS only.</p></div></div>
+      <div class="strip" id="strip">
+      <a class="repo big" href="https://github.com/Selimc1/Markflow" rel="noopener"><img class="shot" src="assets/markflow.webp" width="1024" height="640" loading="lazy" alt="Markflow with Markdown on the left and the rendered page on the right"><div class="tx"><div class="mcu" translate="no">Rust, Tauri, Svelte</div><h3>Markflow</h3><p>A lightweight Markdown editor for Windows, macOS and Linux that never rewrites your files on save.</p></div></a>
+      <a class="repo" href="https://github.com/Selimc1/Smart_Greenhouse_BareMetal" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="d" d="M16 46H304"/><path class="w" d="M16 76C56 36 96 36 136 70S216 104 256 70S296 46 304 50"/><text x="224" y="38">fan on</text><text x="20" y="108">DHT11 → PWM fan</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F103</div><h3>Smart Greenhouse</h3><p>DHT11 single-wire driver, PWM fan control and an interrupt-driven door alarm.</p></div></a>
+      <a class="repo" href="https://github.com/Selimc1/BMP280_Dual_Sensor_Driver" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><rect class="chipr" x="22" y="38" width="66" height="44" rx="6"/><text x="30" y="64">BMP280</text><rect class="chipr" x="232" y="38" width="66" height="44" rx="6"/><text x="240" y="64">BMP280</text><rect class="chipr" x="126" y="30" width="68" height="60" rx="6"/><text x="135" y="64">F407</text><path class="w" d="M88 60H126"/><path class="g" d="M194 60H232"/><text x="92" y="104">SPI1</text><text x="200" y="104">I²C1</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407 · SPI + I²C</div><h3>Dual BMP280 Driver</h3><p>2 pressure sensors at once — one on SPI, one on I²C — with register-level drivers.</p></div></a>
+      <a class="repo" href="https://github.com/Selimc1/BareMetal_Timer_ADC_UART" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="d" d="M20 95H120V30H304"/><g class="dot"><circle cx="24" cy="95" r="2.6"/><circle cx="48" cy="95" r="2.6"/><circle cx="72" cy="95" r="2.6"/><circle cx="96" cy="95" r="2.6"/><circle cx="120" cy="95" r="2.6"/><circle cx="132" cy="78.2" r="2.6"/><circle cx="144" cy="65.7" r="2.6"/><circle cx="156" cy="56.5" r="2.6"/><circle cx="168" cy="49.6" r="2.6"/><circle cx="180" cy="44.5" r="2.6"/><circle cx="192" cy="40.7" r="2.6"/><circle cx="204" cy="37.9" r="2.6"/><circle cx="216" cy="35.9" r="2.6"/><circle cx="228" cy="34.4" r="2.6"/><circle cx="240" cy="33.2" r="2.6"/><circle cx="252" cy="32.4" r="2.6"/><circle cx="264" cy="31.8" r="2.6"/><circle cx="276" cy="31.3" r="2.6"/><circle cx="288" cy="31" r="2.6"/><circle cx="300" cy="30.7" r="2.6"/></g><text x="20" y="22">1 kHz samples</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F401</div><h3>Step-Response ADC Logger</h3><p>1&nbsp;kHz timer-driven sampling with a step output for capturing system step responses.</p></div></a>
+      <a class="repo" href="https://github.com/Selimc1/EXTI_EStop_Button" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><circle cx="76" cy="60" r="36" fill="#3a1d12" stroke="#e39a4f" stroke-width="2"/><circle cx="76" cy="60" r="22" fill="#e39a4f" opacity=".85"/><text x="134" y="54">EXTI → wake</text><text x="134" y="74">from WFI sleep</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407</div><h3>Interrupt E-Stop</h3><p>Reusable EXTI driver with WFI low-power sleep until an emergency-stop event.</p></div></a>
+      <a class="repo" href="https://github.com/Selimc1/EXTI_MultiSensor" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="w" d="M16 34H70V18H100V34H190V18H214V34H304"/><path class="g" d="M16 66H40V50H120V66H230V50H260V66H304"/><path class="w" d="M16 98H140V82H160V98H250V82H290V98H304"/></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407</div><h3>EXTI Multi-Sensor</h3><p>3 digital sensor modules, each on its own external-interrupt line, fully interrupt-driven.</p></div></a>
+      <a class="repo" href="https://github.com/Selimc1/ADC_UART_Monitoring" rel="noopener"><div class="th"><svg viewBox="0 0 320 120" aria-hidden="true"><path class="g" d="M16 80L50 40L84 70L118 30L152 60"/><path class="w" d="M170 60H206" marker-end="none"/><path class="w" d="M198 52L208 60L198 68"/><rect class="chipr" x="220" y="40" width="84" height="40" rx="6"/><text x="232" y="65">1650 mV</text><text x="20" y="110">ADC1 → USART2</text></svg></div><div class="tx"><div class="mcu" translate="no">STM32F407</div><h3>ADC UART Monitoring</h3><p>Analog reading streamed in millivolts to a PC, with printf retargeted to the UART.</p></div></a>
       </div>
     </div>
   </section>
 
-  <!-- ================= PROCESS ================= -->
-  <section class="s" style="border-top:1px solid var(--line)">
-    <div class="ghost" data-x="0.3" style="top:40px">PROCESS</div>
-    <div class="wrap">
-      <div class="shead"><div class="kicker reveal">How I work</div><h2 class="reveal d1">Predictable steps, testable results.</h2></div>
-      <div class="process">
-        <div class="pline"><svg preserveAspectRatio="none" viewBox="0 0 4 100" aria-hidden="true"><path d="M2 0V100" stroke="#1f2a24" stroke-width="2" vector-effect="non-scaling-stroke"/><path id="drawline" d="M2 0V100" stroke="#e39a4f" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
-        <div class="steps">
-          <div class="step reveal"><div class="n">01</div><h3>Scope</h3><p>A short call or written brief: requirements, constraints, what “done” means and how we will test it.</p></div>
-          <div class="step reveal"><div class="n">02</div><h3>Design</h3><p>Schematic or firmware architecture first, shared for review before layout or code goes deep.</p></div>
-          <div class="step reveal"><div class="n">03</div><h3>Build &amp; Verify</h3><p>Layout with DRC/ERC, or code with unit tests and simulation; results documented, not just claimed.</p></div>
-          <div class="step reveal"><div class="n">04</div><h3>Hand-off</h3><p>Fabrication files or clean, commented source with a README — everything you need to take it further.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ================= PROCESS: a signal travels from brief to hand-off ================= -->
+  <section class="scene procs" data-scene="proc" style="--len:300vh"><div class="pin"><div class="wrap">
+    <h2>Predictable steps, testable results.</h2>
+    <div class="route"><svg viewBox="0 0 1240 520" aria-hidden="true"><path class="bed" d="M-500 210H330L460 340H610L740 210H890L1020 340H1800"/><path id="sig" pathLength="1000" d="M-500 210H330L460 340H610L740 210H890L1020 340H1800"/></svg><i class="spark" id="spark"></i>
+      <ol id="rs">
+        <li style="--x:12%;--y:210"><h3>Scope</h3><p>A short call or written brief: requirements, constraints, what done means and how we will test it.</p></li>
+        <li style="--x:40%;--y:340" class="dn"><h3>Design</h3><p>Schematic or firmware architecture first, shared for review before layout or code goes deep.</p></li>
+        <li style="--x:63%;--y:210"><h3>Build and verify</h3><p>Layout with DRC and ERC, or code with unit tests and simulation. Results documented, not just claimed.</p></li>
+        <li style="--x:85%;--y:340" class="dn"><h3>Hand-off</h3><p>Fabrication files or clean, commented source with a README: everything you need to take it further.</p></li>
+      </ol></div>
+  </div></div></section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="s" id="about" style="border-top:1px solid var(--line)">
-    <div class="ghost" data-x="-0.3" style="top:40px">ABOUT · ABOUT</div>
-    <div class="wrap about">
-      <div data-speed="0.04"><div class="reveal">
-        <div class="kicker">About</div>
-        <h2>Engineer who likes the whole stack.</h2>
-        <p>I enjoy the moment a board I laid out boots the firmware I wrote. Most of my work sits where hardware meets software: picking the MCU and the PHY, routing the planes, then writing the drivers and control loops that make it all useful.</p>
-        <p>I communicate in written English and Turkish, and I’m available for freelance and part-time remote work now — full-time after graduation.</p>
-      </div></div>
-      <div data-speed="-0.04"><div class="tl reveal d1">
-        <div><small>Now</small><b>B.Sc. Electrical &amp; Electronics Engineering</b><span>Final year · graduation project: AFSUAM Master H7</span></div>
-        <div><small>Team</small><b>Teknofest fixed-wing UAV team</b><span>Flight-control firmware and SITL simulation</span></div>
-        <div><small>Ongoing</small><b>Open-source STM32 firmware</b><span>Register-level drivers and control examples on GitHub</span></div>
-      </div></div>
-    </div>
-  </section>
+  <!-- ================= ABOUT: the words light up as you read ================= -->
+  <section class="abt" id="about"><div class="wrap">
+    <p class="say" data-scene="say" data-flow id="say">I enjoy the moment a board I laid out boots the firmware I wrote. Most of my work sits where hardware meets software: picking the MCU and the PHY, routing the planes, then writing the drivers and control loops that make it all useful.</p>
+    <div class="me"><p>I communicate in written English and Turkish, and I’m available for freelance and part-time remote work now, full-time after graduation.</p>
+      <ul><li><b>B.Sc. Electrical and Electronics Engineering</b><span>Final year. Graduation project: AFSUAM Master H7</span></li><li><b>Teknofest fixed-wing UAV team</b><span>Flight-control firmware and SITL simulation</span></li><li><b>Open-source developer</b><span>Register-level STM32 drivers, and the Markflow editor in Rust</span></li></ul></div>
+  </div></section>
 
   <!-- ================= CONTACT ================= -->
   <section class="cta-band" id="contact">
-    <div class="bg" data-speed="0.3" aria-hidden="true"><img src="assets/pcb-top.png" alt="" width="1600" height="1000" loading="lazy"></div>
+    <div class="bg" data-speed="0.3" aria-hidden="true"><img src="assets/closeup.webp" alt="" width="1920" height="1080" loading="lazy"></div>
     <div class="wrap">
       <div data-speed="-0.08">
         <div class="kicker reveal">Available now · 10–20&nbsp;h/week</div>
@@ -619,7 +709,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Selim Coşkun · Türkiye</span><span class="mono">STM32 · KiCad · UAV</span></div>
+  <div class="wrap"><span>© 2026 Selim Coşkun · Türkiye</span><span><a href="https://github.com/Selimc1" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/selimcoskun" rel="noopener">LinkedIn</a></span></div>
 </footer>
 
 <script>
@@ -691,6 +781,217 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   update();
   if (reduce && line) line.style.strokeDashoffset = 0;
 })();
+
+/* ================= scroll scenes ================= */
+{
+const $ = id => document.getElementById(id);
+const live = document.documentElement.classList.contains('js');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+const NS = 'http://www.w3.org/2000/svg';
+
+// fade the text panels: pos is a float index, each panel holds and then hands over
+const panels = (root, pos) => {
+  const st = root._st || (root._st = [...root.querySelectorAll('.st')]), tk = root._tk || (root._tk = [...root.querySelectorAll('.ticks i')]);
+  st.forEach((e, i) => { const d = pos - i, g = ease((Math.abs(d) - .4) / .12); e.style.opacity = 1 - g; e.style.transform = `translateY(${(d < 0 ? g * 34 : g * -12).toFixed(1)}px)`; });
+  tk.forEach((e, i) => e.style.setProperty('--f', clamp(pos - i + .5).toFixed(3)));
+};
+const hold = pos => { const k = Math.floor(pos); return k + ease((pos - k - .22) / .56); };
+
+/* 1. hero and board tour: 0 is the opening shot, 1..7 are the stops */
+const three = {}, hcopy = $('hcopy'), tourPin = hcopy.closest('.pin');
+const tour = p => {
+  const pos = clamp(p * 7.4, 0, 7); three.pos = pos;
+  const o = 1 - ease(pos / .34); hcopy.style.opacity = o; hcopy.style.visibility = o < .01 ? 'hidden' : ''; hcopy.style.transform = `translateY(${(-(1 - o) * 60).toFixed(1)}px)`;
+  tourPin.style.setProperty('--shade', mix(innerWidth > 900 ? .55 : 0, 1, ease((pos - .35) / .4)).toFixed(3)); tourPin.querySelector('.side').style.visibility = pos < .4 ? 'hidden' : '';
+  panels(tourPin, pos - 1);
+};
+
+/* 2. firmware map */
+const mods = [...document.querySelectorAll('#fw .mod')];
+const fw = (p, sec) => {
+  const pos = clamp(p * 4.3 - .45, 0, 3); panels(sec, pos);
+  mods.forEach((m, i) => { const at = +m.dataset.at, on = pos >= at - .45 + (i % 5) * .05; m.classList.toggle('on', on); m.classList.toggle('now', on && Math.round(pos) === at); });
+};
+
+/* 3. flight: scrolling is the way along the path */
+const fly = (p, sec) => {
+  const u = clamp((p - .02) / .95); three.u = u;
+  panels(sec, u < .2 ? mix(0, .3, u / .2) : u < .44 ? mix(.3, 1.35, (u - .2) / .24) : u < .72 ? mix(1.35, 2.4, (u - .44) / .28) : mix(2.4, 3, clamp((u - .72) / .16)));
+};
+
+/* 4. RFID: set the reader up over the wire, then read every box on the belt */
+const SETUP = ['TCP connect', 'DELETE_ROSPEC', 'ADD_ROSPEC', 'ENABLE_ROSPEC', 'START_ROSPEC'], GAP = 250, BOX = 6, AX = 745;
+{ let g = ''; for (let i = 0; i < 7; i++) g += `M62 ${44 + i * 17}H44M222 ${44 + i * 17}H240`; $('pinsv').innerHTML = `<path d="${g}"/>`;
+  $('boxes').innerHTML = Array.from({ length: BOX }, (_, i) => { const h = [150, 118, 168, 132, 150, 112][i], w = [170, 150, 156, 176, 150, 164][i]; return `<g><rect x="${-w / 2}" y="${548 - h}" width="${w}" height="${h}" rx="7" fill="url(#bx)"/><path d="M${-w / 2} ${548 - h + 7}q0-7 7-7H${w / 2 - 7}q7 0 7 7v12H${-w / 2}z" fill="#dda667"/><rect x="-14" y="${548 - h}" width="28" height="${h}" fill="#b47a43" opacity=".55"/><g transform="translate(0 ${548 - h * .48})"><rect class="tag" x="-37" y="-25" width="74" height="50" rx="7"/><path d="M-26-14H26V14H-26V-6H18V6H-18" fill="none" stroke="#11201a" stroke-width="3"/></g></g>`; }).join('');
+  $('rolls').innerHTML = Array.from({ length: 19 }, (_, i) => `<g transform="translate(${i * 50} 561)"><circle r="8" fill="#33433a"/><path d="M-6 0H6" stroke="#8b9a90" stroke-width="2.5"/></g>`).join(''); }
+const boxEl = [...$('boxes').children], rollEl = [...$('rolls').children];
+const llrp = (p, sec) => {
+  const s = clamp((p - .03) / .37) * 5, run = clamp((p - .42) / .56), i = Math.min(4, Math.floor(s)), f = s - i, X = -160 + run * (GAP * (BOX - 1) + 905 + 110);
+  let near = 1e9, reads = 0; boxEl.forEach((b, k) => { const x = X - k * GAP; b.setAttribute('transform', `translate(${x.toFixed(1)} 0)`); const dx = x - AX; if (Math.abs(dx) < Math.abs(near)) near = dx; if (dx > 0) reads = Math.max(reads, k + 1); b.querySelector('.tag').style.fill = Math.abs(dx) < 90 ? '#7dffbf' : dx > 0 ? '#5fd4a0' : '#e8ede9'; });
+  rollEl.forEach(r => r.lastElementChild.setAttribute('transform', `rotate(${(X * 5).toFixed(0)})`));
+  const setup = s < 5, on = s >= 4.6, back = run > 0 && near > 0 && near < 125, tb = clamp(near / 118);
+  $('wire').style.strokeDashoffset = 410 * (1 - clamp(s)); const pk = $('pkt'); pk.setAttribute('cx', setup ? mix(236, 634, ease(f)) : mix(634, 236, ease(tb))); pk.setAttribute('fill', setup ? 'url(#gl)' : 'url(#gg)'); pk.style.opacity = setup ? clamp(p * 40) * (f > .97 ? .3 : 1) : back ? 1 : 0;
+  $('msg').textContent = setup ? SETUP[i] : back ? 'RO_ACCESS_REPORT' : run > 0 ? 'KEEPALIVE' : 'Inventory running'; $('msg').style.fill = setup ? '#ffd3a0' : '#9bffd0';
+  const hot = clamp(1 - Math.abs(near) / 130); $('cone1').style.opacity = on ? .3 + hot * .7 : 0; $('rled').setAttribute('fill', on ? '#7dffbf' : '#33473c');
+  $('arcs').innerHTML = on ? [0, 1, 2].map(k => { const q = (run * 34 + k / 3) % 1, r = 40 + q * 300; return `<path opacity="${((1 - q) * (.35 + hot * .65)).toFixed(2)}" d="M${AX - r * .42} ${176 + r * .9}A${r} ${r} 0 0 0 ${AX + r * .42} ${176 + r * .9}"/>`; }).join('') : '';
+  let l = ''; for (let k = Math.max(0, reads - 3); k < reads; k++) l += `<text x="62" y="${238 + (k - Math.max(0, reads - 3)) * 34}"><tspan fill="#7fe0b4">EPC</tspan> E280 1160 6000 000${k + 1} <tspan fill="#8ea096">ant 1, ${-46 - (k * 5) % 13} dBm</tspan></text>`; $('log').innerHTML = l || `<text x="62" y="238" fill="#5d7066">${on ? 'waiting for tags' : 'reader idle'}</text>`;
+  panels(sec, s < 1 ? mix(0, .4, s) : s < 4.8 ? mix(.6, 1.4, (s - 1) / 3.8) : mix(1.4, 2, clamp(run * 9)));
+};
+
+/* 5. the repository's 100 ms PI loop against a first-order motor */
+const SET = 1500, T = 12, JAM = 5, FREE = 6.5, log = [[0, 0]], ang = [0];
+{ let v = 0, cur = 0, sum = 0, ph = 0, a = 0;
+  for (let k = 0; k < T * 10; k++) {
+    const e = SET - cur; sum = clamp(sum + e * .1, -4000, 4000); const pwm = clamp(.897 * e + .39 * sum, 0, 1000);
+    for (let i = 0; i < 20; i++) { const t = k / 10 + i * .005; v = t >= JAM && t < FREE ? 0 : v + (4 * pwm - v) / .4 * .005; ph += v / 60 * .005 * 4; a += v * .005; }
+    const n = Math.floor(ph); ph -= n; const raw = clamp(n / 4 * 600, cur - 800, cur + 800); cur = .2 * raw + .8 * cur; log.push([cur, pwm]); ang.push(a);
+  } }
+let cw = 0, gx, gy;
+const axes = () => {
+  const c = $('chart'), W = c.clientWidth, H = c.clientHeight; cw = W; if (!W) return;
+  const top = Math.max(...log.map(l => l[0])) * 1.12, L = 44, B = 26; gx = t => L + t / T * (W - L - 8); gy = r => H - B - r / top * (H - B - 8);
+  let s = `<rect x="${gx(JAM)}" y="8" width="${gx(FREE) - gx(JAM)}" height="${gy(0) - 8}" fill="#e39a4f" opacity=".16"/><text x="${(gx(JAM) + gx(FREE)) / 2}" y="24" text-anchor="middle" style="fill:#f3b878">jam</text><path d="M${L} ${gy(0)}H${W - 8}" stroke="#34463c" stroke-width="1.5"/><path d="M${L} ${gy(SET)}H${W - 8}" stroke="#9aa89f" stroke-dasharray="5 6"/><text x="${L - 7}" y="${gy(SET) + 5}" text-anchor="end">${SET}</text><text x="${L - 7}" y="${gy(0) + 5}" text-anchor="end">0</text>`;
+  for (let t = 0; t <= T; t += 3) s += `<text x="${gx(t)}" y="${H - 5}" text-anchor="${t === T ? 'end' : 'middle'}">${t} s</text>`;
+  c.innerHTML = s + '<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5fd4a0" stop-opacity=".34"/><stop offset="1" stop-color="#5fd4a0" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#gf)"/><path id="run" fill="none" stroke="#5fd4a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle id="halo" r="15" fill="#5fd4a0" opacity=".22"/><circle id="tip" r="6" fill="#c9ffe4"/>';
+};
+const d = pts => 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
+const pid = (p, sec) => {
+  if (cw !== $('chart').clientWidth) axes(); if (!cw) return;
+  const t = clamp((p - .03) / .92) * T, k = Math.min(T * 10, Math.floor(t * 10)), f = t * 10 - k, nx = log[Math.min(k + 1, T * 10)], sp = mix(log[k][0], nx[0], f);
+  const line = d([...log.slice(0, k + 1).map((l, i) => [gx(i / 10), gy(l[0])]), [gx(t), gy(sp)]]); $('run').setAttribute('d', line); $('area').setAttribute('d', `${line}L${gx(t)} ${gy(0)}L${gx(0)} ${gy(0)}Z`);
+  for (const c of ['tip', 'halo']) { $(c).setAttribute('cx', gx(t)); $(c).setAttribute('cy', gy(sp)); }
+  $('disk').setAttribute('transform', `rotate(${(mix(ang[k], ang[Math.min(k + 1, T * 10)], f) * .22 % 360).toFixed(1)} 60 60)`);
+  let u = ''; for (let i = Math.max(1, k - 3); i <= Math.max(1, k); i++) u += `Target: ${SET} | Speed: ${Math.floor(log[i][0])} | PWM: ${Math.floor(log[i][1])}\n`;
+  $('uart').textContent = u;
+  panels(sec, t < 3 ? mix(0, .9, t / 3) : t < 4.6 ? 1 : t < 5.4 ? mix(1, 2, (t - 4.6) / .8) : t < 6.8 ? 2 : mix(2, 3, clamp(t - 6.8)));
+};
+
+/* 6. open source strip slides sideways */
+const strip = $('strip');
+const cards = [...strip.children];
+const code = p => {
+  const x = (-ease(p) * .35 - p * .65) * Math.max(0, strip.offsetWidth - innerWidth); strip.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  cards.forEach(c => { const k = clamp((c.offsetLeft + x + c.offsetWidth / 2 - innerWidth / 2) / innerWidth, -1, 1), e = Math.sign(k) * ease((Math.abs(k) - .18) / .7); c.style.setProperty('--ry', (e * -34).toFixed(2) + 'deg'); c.style.setProperty('--sc', (1 - Math.abs(e) * .1).toFixed(3)); });
+};
+
+/* ---- numbers count up ---- */
+const nums = [...document.querySelectorAll('.num')];
+const numbers = p => nums.forEach((n, i) => { const k = ease((p - .08 - i * .07) / .42), e = n.querySelector('i'); e.textContent = Math.round(e.dataset.n * k); n.style.opacity = clamp(k * 3); n.style.transform = `translateY(${((1 - k) * 60).toFixed(1)}px)`; });
+
+/* ---- services ---- */
+// the interrupt from PID_Motor_Speed_Control, as published
+const SRC = `void SysTick_Handler(void) {
+    float raw_speed = (pulse_count / 4.0f) * (60.0f / dt);
+    pulse_count = 0;
+
+    // EMA filter
+    current_speed = (0.2f * raw_speed) + (0.8f * current_speed);
+
+    float pid_output = Calculate_PID(target_speed, current_speed);
+    if (pid_output > 1000.0f) pid_output = 1000.0f;
+    if (pid_output < 0.0f) pid_output = 0.0f;
+
+    TIM4->CCR2 = (uint32_t)pid_output;
+}`;
+const paint = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/(\/\/.*)|\b(void|float|if|uint32_t)\b|\b(\d+(?:\.\d+)?f?)\b|\b(SysTick_Handler|Calculate_PID)\b|(TIM4-&gt;CCR2)/g, (m, c, k, n, f, r) => `<span class="${c ? 'c' : k ? 'k' : n ? 'n' : f ? 'f' : 'hl'}">${m}</span>`);
+const sli = [...$('sl').children], vis = [...document.querySelectorAll('.vis')], bits = $('bits');
+bits.innerHTML = '<i>0</i>'.repeat(16);
+{ let g = ''; for (let a = -60; a <= 60; a += 10) if (a) { const y = 320 - a * 9, w = a % 20 ? 44 : 84; g += `<path d="M${400 - w} ${y}H${400 + w}"/>` + (a % 20 ? '' : `<text x="${400 - w - 26}" y="${y + 7}">${Math.abs(a)}</text><text x="${400 + w + 26}" y="${y + 7}">${Math.abs(a)}</text>`); } $('lad').innerHTML = g;
+  let r = ''; for (const a of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) { const s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180), l = a % 30 ? 14 : 24; r += `M${400 + s * 246} ${320 - c * 246}L${400 + s * (246 + l)} ${320 - c * (246 + l)}`; } $('arc').innerHTML = `<path d="${r}"/>`; }
+const tape = (id, v, x, step, px, side) => { let s = ''; const b = Math.floor(v / step) * step; for (let k = -6; k <= 6; k++) { const n = b + k * step; if (n < 0) continue; const y = 320 - (n - v) / step * px; s += `<path d="M${side > 0 ? 148 : 652} ${y}h${side > 0 ? -14 : 14}" stroke="#f4fff9" stroke-width="2"/><text x="${x}" y="${y + 6}">${n}</text>`; } $(id).innerHTML = s; };
+const pfd = q => {
+  const pitch = 12 * Math.sin(q * 5.2) + 5 * Math.sin(q * 11), roll = 38 * Math.sin(q * 6.4 + .3), v = 21 + 4 * Math.sin(q * 4), h = 60 + 70 * ease(q * 1.1) + 6 * Math.sin(q * 9);
+  $('hz').setAttribute('transform', `rotate(${(-roll).toFixed(2)} 400 320) translate(0 ${(pitch * 9).toFixed(1)})`); $('arc').setAttribute('transform', `rotate(${(-roll).toFixed(2)} 400 320)`);
+  tape('spd', v, 88, 2, 56, 1); tape('hgt', h, 716, 10, 56, -1); $('spt').textContent = Math.round(v); $('hgtt').textContent = Math.round(h);
+};
+const COL = ['#5fd4a0', '#ff8f5a', '#f3b878', '#8fb7ff'], osc = $('osc'), modes = [...$('modes').children];
+const scope = q => {
+  const W = osc.clientWidth, H = osc.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!W || !H) return; if (osc.width !== Math.round(W * r)) { osc.width = W * r; } if (osc.height !== Math.round(H * r)) osc.height = H * r;
+  const g = osc.getContext('2d'), m = Math.min(3, Math.floor(q * 4)); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.strokeStyle = 'rgba(255,255,255,.055)'; g.lineWidth = 1; g.beginPath(); for (let x = 0; x <= W; x += W / 12) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = 0; y <= H; y += H / 6) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke();
+  const f = (x, k) => { const n = Math.sin(x * 37) * Math.sin(x * 91) * .035; return k === 0 ? .42 + .13 * Math.sin(x * 5) + n : k === 1 ? .9 + .03 * Math.sin(x * 23) + n : k === 2 ? .46 + .12 * Math.sin(x * 5) + .22 * Math.pow(Math.abs(Math.sin(x * 9.5)), 26) + n * 2.4 : .43; };
+  const X0 = q * 26, span = 9, w = 26 / 4; const pts = []; for (let i = 0; i <= W; i += 2) { const x = X0 - span * (1 - i / W), k = clamp(Math.floor(x / w), 0, 3); pts.push([i, H * (1 - f(x, k) * .86) - 6, k]); }
+  for (let k = 0; k < 4; k++) { const seg = pts.filter(p => p[2] === k); if (seg.length < 2) continue; g.beginPath(); seg.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.strokeStyle = COL[k]; g.lineWidth = 3; g.lineJoin = 'round'; g.shadowColor = COL[k]; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0; g.lineTo(seg.at(-1)[0], H); g.lineTo(seg[0][0], H); const a = g.createLinearGradient(0, 0, 0, H); a.addColorStop(0, COL[k] + '44'); a.addColorStop(1, COL[k] + '00'); g.fillStyle = a; g.fill(); }
+  const e = pts.at(-1); g.beginPath(); g.arc(e[0] - 6, e[1], 6, 0, 7); g.fillStyle = '#fff'; g.fill();
+  modes.forEach((l, i) => { l.classList.toggle('on', i === m); l.style.setProperty('--c', COL[i]); });
+};
+let typed = -1;
+const typing = q => {
+  const n = Math.floor(clamp(q * 1.5) * SRC.length); if (n !== typed) { typed = n; $('code').innerHTML = paint(SRC.slice(0, n)) + '<span class="cur"></span>'; }
+  const v = Math.round(1000 * ease((q - .5) / .4)); [...bits.children].forEach((b, i) => { const on = v >> (15 - i) & 1; b.textContent = on; b.classList.toggle('on', !!on); });
+  let d = 'M0 78'; const T = 100, du = v / 1000; for (let i = 0; i < 6; i++) d += `H${i * T}V${du ? 12 : 78}H${i * T + T * du}V${du === 1 ? 12 : 78}`; $('pwm').firstElementChild.setAttribute('d', d + 'H600');
+};
+const services = p => {
+  const q = clamp(p * 1.04) * 4, i = Math.min(3, Math.floor(q)); sli.forEach((l, k) => l.classList.toggle('on', k === i));
+  vis.forEach((v, k) => { const a = k ? ease((q - k + .16) / .32) : 1; v.style.setProperty('--in', a.toFixed(4)); v.style.visibility = a <= 0 || k < i - 1 ? 'hidden' : ''; });
+  const w = ease((q - .12) / .62); vis[0].style.setProperty('--w', (w * 100).toFixed(2) + '%'); vis[0].style.setProperty('--bo', w > .001 && w < .999 ? 1 : 0); vis[0].style.setProperty('--z', mix(1.35, .92, clamp(q / 1.1)).toFixed(3));
+  if (q > .8 && q < 2.2) typing(clamp(q - 1)); if (q > 1.8 && q < 3.2) pfd(clamp((q - 1.8) / 1.4)); if (q > 2.8) scope(clamp((q - 2.95) / 1.05, 0, .999));
+};
+
+/* ---- skills chip ---- */
+const PIN = [['Boards and silicon', '#f3b878', ['STM32', 'KiCad', '4-layer PCB', 'DFM, JLCPCB', 'CMSIS, bare metal', 'STM32 HAL']], ['Interfaces', '#6fe3b0', ['SPI, I²C, UART', 'DMA', 'CAN, FDCAN', 'Ethernet PHY', 'RS-485', 'Modbus RTU']], ['Control and simulation', '#8fc3ff', ['Control systems', 'Sensor fusion', 'MAVLink', 'SITL', 'Gazebo', 'JSBSim']], ['Languages and tools', '#ff9d6b', ['Embedded C', 'Rust', 'Python', 'CMake, Make', 'Git', 'Tauri']]];
+const ic = $('ic'), pins = []; PIN.forEach(([, c, list], g) => list.forEach(t => { const l = document.createElement('li'), s = document.createElement('span'); s.textContent = t; l.append(s); l.style.setProperty('--c', c); ic.querySelector(g < 2 ? '.l' : '.r').append(l); pins.push([l, g]); }));
+const chip = p => {
+  const n = clamp((p - .04) / .8) * pins.length, g = Math.min(3, Math.floor(n / 6)); pins.forEach(([l, k], i) => { l.classList.toggle('on', i < n); l.classList.toggle('now', i < n && k === g && p < .93); });
+  $('icg').textContent = PIN[g][0]; ic.style.setProperty('--gc', PIN[g][1]); if (innerWidth > 900) ic.style.transform = `rotateX(${mix(26, 0, ease(p / .5)).toFixed(2)}deg) scale(${mix(.86, 1, ease(p / .5)).toFixed(3)})`;
+};
+
+/* ---- process route ---- */
+const sig = $('sig'), rs = [...$('rs').children], route = sig.closest('.route'), SL = sig.getTotalLength ? sig.getTotalLength() : 1;
+const proc = p => {
+  // from just before the first stop to past the last one
+  const a = 500 / SL, b = (SL - 620) / SL, k = mix(a, b, clamp(p / .92)), pt = sig.getPointAtLength(k * SL), s = route.clientWidth / 1240; sig.style.strokeDashoffset = 1000 * (1 - k);
+  $('spark').style.transform = `translate(${(pt.x * s).toFixed(1)}px,${(pt.y * s).toFixed(1)}px)`; route.style.setProperty('--p', clamp(p / .9).toFixed(3));
+  const nar = innerWidth <= 900; rs.forEach((l, i) => l.classList.toggle('on', nar ? p / .9 > i * .27 - .02 : pt.x > parseFloat(l.style.getPropertyValue('--x')) * 12.4 - 14));
+};
+
+/* ---- about: words light up ---- */
+const words = $('say').textContent.trim().split(/\s+/); $('say').innerHTML = words.map(w => `<span>${w}</span>`).join(' '); const wsp = [...$('say').children];
+const say = p => wsp.forEach((w, i) => w.style.setProperty('--o', mix(.13, 1, clamp((p * 1.5 - .22) * (wsp.length + 8) - i, 0, 6) / 6).toFixed(2)));
+if (!live) { typing(1); pfd(.3); requestAnimationFrame(() => scope(.6)); chip(1); proc(1); }
+
+
+
+const draw = { tour, fw, fly, llrp, pid, code, nums: numbers, svc: services, chip, proc, say };
+const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({ el, run: draw[el.dataset.scene], cur: -1, seen: null }));
+document.querySelectorAll('.scene .ticks').forEach(t => { t.innerHTML = '<i></i>'.repeat(t.parentElement.querySelectorAll('.st').length); });
+
+if (!live) {
+  // static page: show each picture in its finished state
+  pid(1, $('chart').closest('.scene')); llrp(.72, $('rfid').closest('.scene')); mods.forEach(m => m.classList.add('on'));
+  document.querySelectorAll('.scene .st').forEach(e => { e.style.opacity = ''; e.style.transform = ''; });
+} else {
+  const root = document.documentElement, boardEl = document.querySelector('.tour'), airEl = document.querySelector('.fly');
+  let raf = 0, last = 0, lib;
+  // the 3D bundle loads right after the text is on screen; if it fails, still images take over
+  const load = () => lib || (lib = import('./assets/scenes3d.js'));
+  const start3d = async () => {
+    try { const L = await load(); three.board = L.board($('board3d'), { onready() { root.classList.add('on3d'); go(); (window.requestIdleCallback || setTimeout)(startAir, { timeout: 4000 }); } }); if (scrollY > innerHeight * .3) three.board.skip(); go(); }
+    catch (e) { console.warn(e); root.classList.add('no3d'); }
+  };
+  const startAir = async () => { if (three.airing) return; three.airing = true; try { const L = await load(); three.air = L.flight($('sky3d')); three.air.draw(0, performance.now(), 16); // compile now, not when the scene scrolls in
+      root.classList.add('on3dair'); go(); } catch (e) { root.classList.add('no3d'); } };
+  const size = () => { scenes.forEach(s => { s.seen = null; if ('flow' in s.el.dataset) return; s.el.style.height = s.run === code ? `calc(100svh + ${Math.max(600, strip.offsetWidth - innerWidth)}px)` : `var(--len)`; }); three.board && three.board.size(); three.air && three.air.size(); go(); };
+  const frame = now => {
+    raf = 0; const dt = Math.min(64, now - last || 16); last = now; let busy = false; const vh = innerHeight;
+    const rects = scenes.map(s => s.el.getBoundingClientRect());
+    scenes.forEach((s, i) => {
+      const r = rects[i]; if (s.el === airEl && r.top < vh * 3 && r.bottom > 0) startAir();
+      if (r.bottom < 0 || r.top > vh) { s.cur = -1; return; }
+      const goal = 'flow' in s.el.dataset ? clamp((vh - r.top) / (r.height + vh * .55)) : clamp(-r.top / Math.max(1, r.height - vh));
+      s.cur = s.cur < 0 ? goal : goal + (s.cur - goal) * Math.exp(-dt / 110);
+      if (Math.abs(goal - s.cur) < .0002) s.cur = goal; else busy = true;
+      if (s.cur !== s.seen) { s.seen = s.cur; s.run(s.cur, s.el); }
+      if (s.el === boardEl && three.board) { busy = true; three.board.draw(three.pos, now, dt); }
+      if (s.el === airEl && three.air) { busy = true; three.air.draw(three.u, now, dt); }
+    });
+    if (busy && !document.hidden) go(); else last = 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', size); addEventListener('load', size); addEventListener('visibilitychange', go); size(); start3d();
+}
+}
 </script>
 </body>
 </html>
